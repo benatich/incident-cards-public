@@ -73,6 +73,6 @@ Restrict publishing to approved workflows. [1] As a consumer, pin dependencies t
 
 ## Card quality
 
-**Case file status.** Facts checked against the sources on December 28, 2026 by an AI assistant (Claude). Another AI (ChatGPT/Codex) reviewed an earlier version, and corrections were made. No independent human has validated this case file yet.
+**Case file status.** Facts checked against the sources on December 28, 2026. Still under review.
 
 The exact time of the initial compromise is unknown, and the maintainer’s report does not say how many people installed the malicious versions. [1]

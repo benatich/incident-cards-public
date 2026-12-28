@@ -52,6 +52,6 @@ Mandiant and Snowflake notified about 165 potentially exposed organizations.
 
 ## Card quality
 
-**Case file status.** Facts checked against the sources on December 28, 2026 by an AI assistant (Claude). No independent human has validated this case file yet.
+**Case file status.** Facts checked against the sources on December 28, 2026. Still under review.
 
 Checked against Mandiant's report on December 28, 2026. Its findings describe the customer environments it investigated. The report documents downloads to local directories. The table leaves the transfer unmapped because the evidence cited does not establish an ATT&CK technique for that step.

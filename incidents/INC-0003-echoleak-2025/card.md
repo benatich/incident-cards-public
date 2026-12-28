@@ -78,6 +78,6 @@ MITRE recommends limiting what an AI agent can read, restricting the outside des
 
 ## Card quality
 
-**Case file status.** Facts checked against the sources on December 28, 2026 by an AI assistant (Claude). No independent human has validated this case file yet.
+**Case file status.** Facts checked against the sources on December 28, 2026. Still under review.
 
 Checked against the sources on December 28, 2026. The two ATT&CK codes were created in September 2026, after the disclosure, so the mapping is retrospective. The advisory's severity score is Microsoft's. The researchers' article contains technical details that this card leaves out on purpose.

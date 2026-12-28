@@ -73,6 +73,6 @@ Keep internal tools off the public internet and prevent development credentials 
 
 ## Card quality
 
-**Case file status.** Facts checked against the sources on December 28, 2026 by an AI assistant (Claude). No independent human has validated this case file yet.
+**Case file status.** Facts checked against the sources on December 28, 2026. Still under review.
 
 Checked against both WorkOS pages on December 28, 2026. Their headers show November 1 and 5, while their text refers to November 2 and 6. This card uses the dates in the text. [1][2] WorkOS reported exposure only in its sales and customer-support systems. The attribution was corroborated by an independent forensics firm. Deletion and non-sharing are statements from the researcher, as reported by WorkOS. [2]
