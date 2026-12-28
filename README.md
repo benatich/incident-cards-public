@@ -4,7 +4,7 @@
 
 ## [Read on the website](https://benatich.github.io/incident-cards-public/)
 
-Nothing to download. Start with the manga episode *Approve?*, about the 2022 Uber incident, then open the case files.
+Nothing to download. Two manga episodes are ready: *Approve?*, about the 2022 Uber incident, and *Old keys*, about the 2024 Snowflake customer data thefts. The other cases open as case files.
 
 Start with any card below. Each case covers what happened, the techniques that fit the documented activity, and what defenders can learn. The detection sections distinguish observed signals from proposed monitoring.
 

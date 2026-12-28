@@ -54,8 +54,8 @@ details.k{justify-self:start;max-width:560px;font-size:15px}
 @keyframes bz{0%,86%,100%{transform:none}88%,94%{transform:translateX(-5px)}91%,97%{transform:translateX(5px)}}
 /* Response steps and before/after table */
 .act5{list-style:none;margin:0;padding:0;display:grid;gap:10px;counter-reset:a}
-.act5 li{border:5px solid var(--ink);background:#fff;padding:16px 18px}
-.act5 li:nth-child(even){background:var(--ink);color:#fff}
+.act5 li{border:5px solid var(--ink);background:#fff;color:var(--ink);padding:16px 18px}
+.act5 li:nth-child(even){background:var(--ink);color:#fff}.night .act5 li{border-color:#fff}
 .act5 b{display:block;font-family:var(--big);font-weight:400;font-size:clamp(21px,5.4vw,30px);line-height:1.15}
 @media(min-width:640px){.act5 li:nth-child(odd){margin-right:14%}.act5 li:nth-child(even){margin-left:14%}}
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));border:5px solid var(--ink)}
@@ -150,7 +150,7 @@ article details{border:3px solid var(--ink);background:#fff;padding:4px 18px 14p
 <main id="card">
 <section class="band night"><div class="top"><div class="stack" style="justify-items:start"><h1>Snowflake / UNC5537 (2024): stolen credentials, no MFA</h1>
 <p>Intermediate · 5 min · In review</p>
-</div><div class="art"><svg viewBox="0 0 600 560" aria-hidden="true"><rect width="600" height="560" fill="#0d0c0f"/><rect width="600" height="560" fill="url(#t2)" opacity=".35"/>
+<a class="go" href="../episodes/INC-0002.html">Read the manga episode</a></div><div class="art"><svg viewBox="0 0 600 560" aria-hidden="true"><rect width="600" height="560" fill="#0d0c0f"/><rect width="600" height="560" fill="url(#t2)" opacity=".35"/>
 <defs><g id="arm"><path d="M300 280V40M300 110L250 66M300 110L350 66M300 170L240 118M300 170L360 118" fill="none" stroke-linecap="round"/></g></defs>
 <g stroke="#fff" stroke-width="26"><use href="#arm"/><use href="#arm" transform="rotate(60 300 280)"/><use href="#arm" transform="rotate(120 300 280)"/><use href="#arm" transform="rotate(180 300 280)"/><use href="#arm" transform="rotate(240 300 280)"/><use href="#arm" transform="rotate(300 300 280)"/></g>
 <circle cx="300" cy="280" r="92" fill="#fff"/><circle cx="300" cy="280" r="74" fill="#0d0c0f"/><circle cx="300" cy="262" r="24" fill="#fff"/><path d="M288 270H312L324 326H276Z" fill="#fff"/>
