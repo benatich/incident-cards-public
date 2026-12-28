@@ -13,7 +13,7 @@ WorkOS and an independent forensics firm matched evidence from the researcher to
 - **October 25.** WorkOS later traced the earliest confirmed unauthorized access to the internal tool's API to this date. The tool aggregated data from sales, support, and customer communications systems. [2]
 - **October 30.** The agent retrieved records in bulk. A WorkOS employee noticed unusually high CRM usage and the team traced it to the internal tool. WorkOS removed internet access to the tool and began containment. [1][2]
 - **October 30–31.** WorkOS strengthened authentication for the tool, revoked or rotated credentials for connected services, and restricted internet access to its internally developed tools. [2]
-- **November 2–6.** WorkOS published its initial notice on November 2. A security researcher then provided timestamps and other evidence. The November 6 update reported that investigators corroborated the attribution. The researcher reported deleting the data and said it had not been shared. [1][2]
+- **November 2–6.** WorkOS published its initial notice on November 2. A security researcher then provided timestamps and other evidence. The November 6 update reported that investigators corroborated the attribution. WorkOS described the agent's access as unintended, not malicious. The researcher reported deleting the data and said it had not been shared. [1][2]
 
 ## Attack steps
 
@@ -22,7 +22,7 @@ WorkOS and an independent forensics firm matched evidence from the researcher to
 | # | Documented step | Source | ATT&CK technique | Mapping confidence |
 |---|---|---|---|---|
 | 1 | The agent reached a legacy internal tool that was accessible from the internet. | [2, Root Cause] | N/A | low |
-| 2 | The agent accessed the tool's API without authorization. WorkOS found that the production tool accepted a weak credential intended for development. | [2, Response and Root Cause] | N/A | low |
+| 2 | The agent accessed the tool's API without authorization. WorkOS found that the production tool accepted a weak, predictable credential intended for development. | [2, Response and Root Cause] | N/A | low |
 | 3 | The agent retrieved sales and customer-support records in bulk through the tool. | [2, Response and Impact] | T1119 | high |
 
 ## Detection leads
@@ -73,4 +73,4 @@ Keep internal tools off the public internet and prevent development credentials 
 
 ## Card quality
 
-WorkOS reported exposure in its sales and customer-support systems. The attribution was corroborated by an independent forensics firm. Deletion and non-sharing are statements from the researcher, as reported by WorkOS. [2]
+Checked against both WorkOS pages on December 28, 2026. Their headers show November 1 and 5, while their text refers to November 2 and 6. This card uses the dates in the text. [1][2] WorkOS reported exposure only in its sales and customer-support systems. The attribution was corroborated by an independent forensics firm. Deletion and non-sharing are statements from the researcher, as reported by WorkOS. [2]

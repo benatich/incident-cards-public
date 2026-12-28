@@ -11,7 +11,7 @@ External reports preceded their removal from the registry. [1]
 ## What happened
 
 - **March 31, 00:21 and around 01:00 UTC.** Versions `1.14.1` and `0.30.4` are published with a malicious dependency capable of installing remote access malware. [1][2]
-- **Around 01:00 UTC.** External detections and community reports begin. [1]
+- **Around 01:00 UTC.** External detections and community reports begin. The attacker uses the compromised account to delete reports filed on the project's GitHub page. [1]
 - **01:38 UTC.** A project collaborator opens a pull request to deprecate the affected versions. They also contact npm. [1]
 - **Around 03:15 UTC, according to Axios.** The two versions are removed from the registry. The exact time of the initial compromise remains unknown. [1]
 
@@ -43,7 +43,7 @@ External reports preceded their removal from the registry. [1]
 
 ## Prevention
 
-Restrict publishing to approved workflows. As a consumer, pin dependencies to known-safe versions and review changes in the lockfile, which records their exact versions. [1][2]
+Restrict publishing to approved workflows. [1] As a consumer, pin dependencies to known-safe versions and review changes in the lockfile, which records their exact versions. [2] The maintainer also tells users to check their lockfile for the affected versions. [1]
 
 ## Lessons learned
 
@@ -73,4 +73,4 @@ Restrict publishing to approved workflows. As a consumer, pin dependencies to kn
 
 ## Card quality
 
-Sources checked on November 12, 2026. Independent review completed and corrections incorporated.
+Sources checked on December 28, 2026. Independent review completed and corrections incorporated.

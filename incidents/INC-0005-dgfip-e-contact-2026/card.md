@@ -10,10 +10,10 @@ In June, a password reset failed to terminate an active session, and the transfe
 
 ## What happened
 
-- **May.** Investigators found suspicious logins and early access to E-Contact. ANSSI assessed that credential-stealing malware on unmanaged devices was a likely source of stolen credentials. [1, pp. 4, 6, 15–16]
+- **May.** Investigators found suspicious logins and early access to E-Contact. ANSSI assessed that credential-stealing malware on unmanaged devices was a likely source of stolen credentials. Neither portal the attacker used for staff access required multifactor authentication. [1, pp. 4, 6–7, 15–16]
 - **June 23–25.** Suspicious searches on the public finance portal (PIGP) triggered a security ticket on June 23. The attacker reached the separate ADER portal through the State Interministerial Network (RIE), using access gained through a compromised government network. The June 24 password reset left an ADER session active, and the E-Contact transfer continued until June 25. [1, pp. 4–5, 8, 17–18]
 - **July 22–24.** Automated extraction resumed on July 22. The security team flagged suspicious searches the next day, then reset an account and blocked an IP address on July 24. [1, p. 19]
-- **August 12–13.** The attacker publicly claimed the theft on August 12. ANSSI links the claim to the June transfer. The tax authority disabled staff access to the portal used for extraction on August 13. [1, pp. 4, 19–20]
+- **August 12–13.** The attacker publicly claimed the theft on August 12. ANSSI links the claim to the June transfer. The tax authority disabled staff access to the portal used for extraction on August 13. The report puts the stolen records at nearly 353,000 individuals and 252,000 professionals. [1, pp. 4, 19–20]
 
 ## Attack steps
 
@@ -72,4 +72,4 @@ Require strong multifactor authentication and managed devices for internal acces
 
 ## Card quality
 
-This card covers E-Contact. The ANSSI report describes the land registry incident separately. Redactions in the public report limit how precisely the outbound transfer can be mapped to ATT&CK. [1, pp. 17–20]
+Checked against the ANSSI report on December 28, 2026. The attacker claimed a higher total of 678,437 records, and the report does not explain the difference. [1, pp. 4, 19] This card covers E-Contact. The ANSSI report describes the land registry incident separately. Redactions in the public report limit how precisely the outbound transfer can be mapped to ATT&CK. [1, pp. 17–20]

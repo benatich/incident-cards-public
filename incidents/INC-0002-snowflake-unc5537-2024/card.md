@@ -14,7 +14,7 @@ Mandiant and Snowflake notified about 165 potentially exposed organizations.
 - **June 10, 2024**: Mandiant publishes its report; a June 17 update adds a threat hunting guide.
 - According to Mandiant, three main factors explain the compromises: accounts without MFA, stolen credentials that remained valid (sometimes for years), and no network allow lists.
 - According to Mandiant and Snowflake, at least 79.7% of the accounts used had prior credential exposure; the earliest infostealer infection observed dates to November 2020.
-- Mandiant also notes that contractor computers, sometimes used for personal activities, may have been the source of the infections.
+- In several of its investigations, Mandiant found that the initial infostealer infection occurred on contractor computers that were also used for personal activities.
 
 ## Attack steps
 > The ATT&CK codes show how this card classifies the actions described in the sources. “N/A” means no code was assigned to that step.
@@ -50,4 +50,4 @@ Mandiant and Snowflake notified about 165 potentially exposed organizations.
 - [Snowflake: detecting and preventing unauthorized access](https://community.snowflake.com/s/question/0D5VI00000Emyl00AB/detecting-and-preventing-unauthorized-user-access): additional vendor guidance cited by Mandiant
 
 ## Card quality
-Mandiant's findings describe the customer environments it investigated. The report documents downloads to local directories. The table leaves the transfer unmapped because the evidence cited does not establish an ATT&CK technique for that step.
+Checked against Mandiant's report on December 28, 2026. Its findings describe the customer environments it investigated. The report documents downloads to local directories. The table leaves the transfer unmapped because the evidence cited does not establish an ATT&CK technique for that step.
