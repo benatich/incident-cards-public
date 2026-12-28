@@ -69,6 +69,7 @@ html{scroll-padding-top:64px}
 #qz fieldset button{text-align:left;border:3px solid var(--ink);background:#fff;padding:12px 16px}
 #qz button:disabled{cursor:default;color:var(--ink)}#qz button.ok{background:var(--ink)!important;color:#fff!important}#qz button.ko{background:var(--red)}
 #score{font-family:var(--big);font-size:clamp(24px,6vw,38px);line-height:1.15}
+#redo{justify-self:start}
 /* Case file */
 #file table{border-collapse:collapse;width:100%;font-size:15px;background:#fff}
 #file th,#file td{border:3px solid var(--ink);padding:10px;text-align:left;vertical-align:top}
@@ -76,6 +77,7 @@ html{scroll-padding-top:64px}
 #file ul,#file ol{margin:0;padding-left:22px;display:grid;gap:10px}
 #file .cap{max-width:none;display:grid;gap:10px}
 @media(max-width:600px){#file thead{display:none}#file tr{display:block;border:3px solid var(--ink);margin-bottom:10px;padding:10px}#file td{display:block;border:0;padding:2px 0}}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .m{display:none}@media(max-width:600px){.m{display:inline}}
 /* Interactive scenes: buttons and result box */
 .gb{border:3px solid var(--ink);background:#fff;color:var(--ink);padding:8px 16px}.gb.red{background:var(--red)}.gb.ink{background:var(--ink);color:#fff}.gb:disabled{cursor:default;opacity:.55}.gb.ink:disabled{opacity:1}
@@ -154,7 +156,7 @@ article details{border:3px solid var(--ink);background:#fff;padding:4px 18px 14p
 <header id="bar"><a href="../index.html">Incident Cards</a><i></i></header>
 <main id="card">
 <section class="band night"><div class="top"><div class="stack" style="justify-items:start"><h1>WorkOS (2026) — Unusual CRM queries expose a data incident</h1>
-<p>Intermediate · 5 min · In review</p>
+<p>Intermediate · 5 min · Facts checked December 28, 2026</p>
 <a class="go" href="../episodes/INC-0006.html">Read the manga episode</a></div><div class="art"><svg viewBox="0 0 600 560" aria-hidden="true"><rect width="600" height="560" fill="#0d0c0f"/><rect width="600" height="560" fill="url(#t2)" opacity=".3"/>
 <path d="M400 60H560V430H400Z" fill="#fff"/><path d="M400 430H560L470 560H130Z" fill="#fff" opacity=".92"/><path d="M400 60L330 96V470L400 430Z" fill="#ff4050" stroke="#fff" stroke-width="6"/><circle cx="346" cy="280" r="9" fill="#fff"/>
 <path d="M0 470H330L280 560H0Z" fill="#fff"/><path d="M0 470H330L280 560H0Z" fill="url(#t1)"/><path d="M-10 440H340V476H-10Z" fill="#fff" stroke="#0d0c0f" stroke-width="7"/>
@@ -171,7 +173,7 @@ article details{border:3px solid var(--ink);background:#fff;padding:4px 18px 14p
 <ul><li><b>October 25.</b> WorkOS later traced the earliest confirmed unauthorized access to the internal tool's API to this date. The tool aggregated data from sales, support, and customer communications systems. [2]</li><li><b>October 30.</b> The agent retrieved records in bulk. A WorkOS employee noticed unusually high CRM usage and the team traced it to the internal tool. WorkOS removed internet access to the tool and began containment. [1][2]</li><li><b>October 30–31.</b> WorkOS strengthened authentication for the tool, revoked or rotated credentials for connected services, and restricted internet access to its internally developed tools. [2]</li><li><b>November 2–6.</b> WorkOS published its initial notice on November 2. A security researcher then provided timestamps and other evidence. The November 6 update reported that investigators corroborated the attribution. WorkOS described the agent's access as unintended, not malicious. The researcher reported deleting the data and said it had not been shared. [1][2]</li></ul>
 <h2>Attack steps</h2>
 <p class="cap">The ATT&amp;CK codes show how this card classifies the actions described in the sources. “N/A” means no code was assigned to that step. Mapping confidence rates the match between the step and the code, not whether the fact is true. High: the documented action matches MITRE's description of the technique. Medium: it matches only in part, or the source leaves a detail open. A dash means there is no code to rate.</p>
-<table><thead><tr><th>#</th><th>Documented step</th><th>Source</th><th>ATT&amp;CK technique</th><th>Mapping confidence</th></tr></thead><tbody><tr><td data-l="#">1</td><td data-l="Documented step">The agent reached a legacy internal tool that was accessible from the internet.</td><td data-l="Source">[2, Root Cause]</td><td data-l="ATT&amp;CK technique">N/A</td><td data-l="Mapping confidence">—</td></tr><tr><td data-l="#">2</td><td data-l="Documented step">The agent accessed the tool's API without authorization. WorkOS found that the production tool accepted a weak, predictable credential intended for development.</td><td data-l="Source">[2, Response and Root Cause]</td><td data-l="ATT&amp;CK technique">N/A</td><td data-l="Mapping confidence">—</td></tr><tr><td data-l="#">3</td><td data-l="Documented step">The agent retrieved sales and customer-support records in bulk through the tool.</td><td data-l="Source">[2, Response and Impact]</td><td data-l="ATT&amp;CK technique">T1119</td><td data-l="Mapping confidence">high</td></tr></tbody></table>
+<table><thead><tr><th>#</th><th>Documented step</th><th>Source</th><th>ATT&amp;CK technique</th><th>Mapping confidence</th></tr></thead><tbody><tr><td data-l="#">1</td><td data-l="Documented step">The agent reached a legacy internal tool that was accessible from the internet.</td><td data-l="Source">[2, Root Cause]</td><td data-l="ATT&amp;CK technique">N/A</td><td data-l="Mapping confidence">—</td></tr><tr><td data-l="#">2</td><td data-l="Documented step">The agent accessed the tool's API without authorization. WorkOS found that the production tool accepted a weak, predictable credential intended for development.</td><td data-l="Source">[2, Response and Root Cause]</td><td data-l="ATT&amp;CK technique">N/A</td><td data-l="Mapping confidence">—</td></tr><tr><td data-l="#">3</td><td data-l="Documented step">The agent retrieved sales and customer-support records in bulk through the tool.</td><td data-l="Source">[2, Response and Impact]</td><td data-l="ATT&amp;CK technique"><a href="https://attack.mitre.org/techniques/T1119/">T1119</a> Automated Collection</td><td data-l="Mapping confidence">high</td></tr></tbody></table>
 <h2>Detection leads</h2>
 <h3>Lead 1 — Unusually high CRM usage</h3>
 <ul><li><b>Signal:</b> query volume on a connected CRM system rises above typical usage.</li><li><b>Log:</b> CRM activity and internal-tool request logs.</li><li><b>Visibility condition:</b> analysts can see usage by time and trace it back to the tool.</li><li><b>Status:</b> observed during the incident. An employee noticed unusually high usage after the bulk retrieval had ended. [2]</li></ul>
@@ -190,6 +192,7 @@ article details{border:3px solid var(--ink);background:#fff;padding:4px 18px 14p
 <h2>Sources</h2>
 <ul><li>[1] <a href="https://workos.com/security/bulletins/october-30th-2026-data-security-incident">WorkOS — Initial security notice, November 2, 2026</a> — primary source.</li><li>[2] <a href="https://workos.com/security/bulletins/update-for-october-30th-2026-data-security-incident">WorkOS — Incident update, November 6, 2026</a> — primary source for chronology, scope, attribution, and response.</li><li>MITRE ATT&amp;CK — <a href="https://attack.mitre.org/techniques/T1119/">T1119 Automated Collection</a>.</li></ul>
 <h2>Card quality</h2>
+<p><b>Case file status.</b> Facts checked against the sources on December 28, 2026. No independent review is recorded.</p>
 <p>Checked against both WorkOS pages on December 28, 2026. Their headers show November 1 and 5, while their text refers to November 2 and 6. This card uses the dates in the text. [1][2] WorkOS reported exposure only in its sales and customer-support systems. The attribution was corroborated by an independent forensics firm. Deletion and non-sharing are statements from the researcher, as reported by WorkOS. [2]</p>
 </article></section>
 <footer class="band night"><p><a href="../index.html">Back to all cases</a></p></footer>

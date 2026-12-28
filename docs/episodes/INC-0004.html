@@ -68,6 +68,7 @@ html{scroll-padding-top:64px}
 #qz fieldset button{text-align:left;border:3px solid var(--ink);background:#fff;padding:12px 16px}
 #qz button:disabled{cursor:default;color:var(--ink)}#qz button.ok{background:var(--ink)!important;color:#fff!important}#qz button.ko{background:var(--red)}
 #score{font-family:var(--big);font-size:clamp(24px,6vw,38px);line-height:1.15}
+#redo{justify-self:start}
 /* Case file */
 #file table{border-collapse:collapse;width:100%;font-size:15px;background:#fff}
 #file th,#file td{border:3px solid var(--ink);padding:10px;text-align:left;vertical-align:top}
@@ -75,6 +76,7 @@ html{scroll-padding-top:64px}
 #file ul,#file ol{margin:0;padding-left:22px;display:grid;gap:10px}
 #file .cap{max-width:none;display:grid;gap:10px}
 @media(max-width:600px){#file thead{display:none}#file tr{display:block;border:3px solid var(--ink);margin-bottom:10px;padding:10px}#file td{display:block;border:0;padding:2px 0}}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .m{display:none}@media(max-width:600px){.m{display:inline}}
 /* Interactive scenes: buttons and result box */
 .gb{border:3px solid var(--ink);background:#fff;color:var(--ink);padding:8px 16px}.gb.red{background:var(--red)}.gb.ink{background:var(--ink);color:#fff}.gb:disabled{cursor:default;opacity:.55}.gb.ink:disabled{opacity:1}
@@ -239,25 +241,28 @@ html{scroll-padding-top:64px}
 <li><b>High:</b> the documented action matches MITRE’s description.</li>
 <li><b>Medium:</b> it matches only in part, or the source leaves a detail open.</li>
 <li><b>—</b> no code assigned, so nothing to rate.</li></ul></div>
-<table><thead><tr><th>Attack step</th><th>ATT&amp;CK</th><th>Mapping confidence</th></tr></thead><tbody>
-<tr><td><b>The lead maintainer is targeted by a social engineering campaign</b></td><td>No code assigned</td><td><span class="m" lang="en">Mapping confidence: </span>—</td></tr>
-<tr><td><b>His real account is used to publish on npm</b></td><td><a href="https://attack.mitre.org/techniques/T1078/">T1078</a></td><td><span class="m" lang="en">Mapping confidence: </span>High</td></tr>
-<tr><td><b>Two Axios releases carry a malicious dependency</b></td><td><a href="https://attack.mitre.org/techniques/T1195/001/">T1195.001</a></td><td><span class="m" lang="en">Mapping confidence: </span>High</td></tr>
+<table><thead><tr><th>Attack step</th><th>Source</th><th>ATT&amp;CK</th><th>Mapping confidence</th></tr></thead><tbody>
+<tr><td><b>The lead maintainer is targeted by a social engineering campaign</b></td><td><span class="m">Source: </span><a href="https://github.com/axios/axios/issues/10636">[1]</a></td><td>No code assigned</td><td><span class="m" lang="en">Mapping confidence: </span>—</td></tr>
+<tr><td><b>His real account is used to publish on npm</b></td><td><span class="m">Source: </span><a href="https://github.com/axios/axios/issues/10636">[1]</a></td><td><a href="https://attack.mitre.org/techniques/T1078/">T1078</a> Valid Accounts</td><td><span class="m" lang="en">Mapping confidence: </span>High</td></tr>
+<tr><td><b>Two Axios releases carry a malicious dependency</b></td><td><span class="m">Source: </span><a href="https://github.com/axios/axios/issues/10636">[1]</a> <a href="https://content.govdelivery.com/accounts/USDHSCISA/bulletins/413c7a5">[2]</a></td><td><a href="https://attack.mitre.org/techniques/T1195/001/">T1195.001</a> Supply Chain Compromise: Compromise Software Dependencies and Development Tools</td><td><span class="m" lang="en">Mapping confidence: </span>High</td></tr>
 </tbody></table>
 <div class="cap"><h3>How could you spot it?</h3><ul><li><b>A release nobody announced.</b> A new version shows up in the store, but the project never approved it. We propose this lead.</li><li><b>The bad versions in your records.</b> Look for Axios 1.14.1, 0.30.4 or plain-crypto-js in lockfiles and install logs. We propose this lead from CISA’s advice.</li></ul></div>
-<div class="cap"><h3>What to remember</h3><ol><li>A trusted name can ship a trap if the account behind it is stolen.</li><li>Compare what the project approved with what the store delivers.</li><li>If the trap got in, changing one password is not enough. Change them all.</li></ol></div>
+<div class="cap"><h3>What to remember</h3><ol><li>A trusted name can ship a trap if the account behind it is stolen.</li><li>Compare what the project approved with what the store delivers.</li><li>If the trap got in, restore the machine to a safe state first. Then change every password and key that may have been exposed.</li></ol></div>
 <div class="cap"><h3>What we don’t know</h3><p>The maintainer says he has no exact time for the first compromise of his computer. His report doesn’t say how many people installed the bad versions either.</p></div>
 <div class="cap"><h3>Sources</h3><ul style="list-style:none;padding:0">
 <li>[1] <a href="https://github.com/axios/axios/issues/10636">Axios maintainer, Post Mortem: axios npm supply chain compromise</a></li>
 <li>[2] <a href="https://content.govdelivery.com/accounts/USDHSCISA/bulletins/413c7a5">CISA, Supply Chain Compromise Impacts Axios Node Package Manager</a></li>
 <li>[3] <a href="https://attack.mitre.org/techniques/T1195/001/">MITRE ATT&amp;CK, T1195.001</a></li>
 </ul></div>
+<div class="cap" id="status"><h3>What has been reviewed?</h3>
+<p><b>Case file (the facts):</b> Facts checked against the sources on December 28, 2026. An independent review was recorded on November 12, 2026. The case file has been updated since.</p>
+<p><b>Episode (story, drawings, game):</b> still under review.</p></div>
 </section>
 
 <footer class="band night stack">
 <h2>Next episode: The ghost session</h2>
 <p>DGFiP, 2026. The password is changed. Someone is still inside.</p>
-<p style="font-size:14px">Independent educational project, not affiliated with Axios, npm or CISA. Episode under review. MITRE ATT&amp;CK® is a trademark of The MITRE Corporation.</p>
+<p style="font-size:14px">Independent educational project, not affiliated with Axios, npm or CISA. MITRE ATT&amp;CK® is a trademark of The MITRE Corporation.</p>
 <p><a href="../cards/INC-0004.html">Read the full case file</a></p>
 <p><a class="go" href="INC-0005.html">Read the next episode</a></p>
 </footer>
@@ -271,11 +276,16 @@ addEventListener('scroll',()=>{line.style.transform=`scaleX(${scrollY/(R.scrollH
 
 // Quiz: the build script writes the questions; data-ok is the index of the right answer.
 const got=new Map(),forms=[...document.querySelectorAll('#qz fieldset')];
+const redo=document.createElement('button');redo.className='gb red';redo.id='redo';redo.hidden=true;redo.innerHTML=t(['Recommencer le quiz','Try the quiz again']);$('score').after(redo);
+redo.onclick=()=>{got.clear();$('score').textContent='';redo.hidden=true;
+ for(const f of forms){f.querySelector('p').hidden=true;for(const b of f.querySelectorAll('button')){b.disabled=false;b.classList.remove('ok','ko')}}
+ forms[0].querySelector('button').focus()};
 for(const f of forms)f.onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;
  const all=[...f.querySelectorAll('button')],ok=+f.dataset.ok,j=all.indexOf(b);got.set(f,j===ok);
  all.forEach((x,k)=>{x.disabled=true;if(k===ok)x.classList.add('ok');else if(k===j)x.classList.add('ko')});
  const p=f.querySelector('p');p.querySelector('b').innerHTML=t(j===ok?['Exact.','Correct.']:['Raté.','Missed.']);p.hidden=false;
  if(got.size===forms.length){const s=[...got.values()].filter(Boolean).length,n=forms.length;
+  redo.hidden=false;
   $('score').innerHTML=`${s} / ${n}. `+t(s===n?['Rien ne t’échappe.','Nothing gets past you.']:s>=n/2?['Presque. Relis le dossier et reviens.','Close. Read the case file and come back.']:['Remonte la page, tout y est&nbsp;!','Scroll back up, it’s all there!'])}};
 // Parcel scene: compare each delivered version with the approved list.
 const parcels=[['1.14.0',true],['1.14.1',false],['0.30.4',false],['0.30.3',true]];

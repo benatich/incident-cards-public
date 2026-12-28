@@ -69,6 +69,7 @@ html{scroll-padding-top:64px}
 #qz fieldset button{text-align:left;border:3px solid var(--ink);background:#fff;padding:12px 16px}
 #qz button:disabled{cursor:default;color:var(--ink)}#qz button.ok{background:var(--ink)!important;color:#fff!important}#qz button.ko{background:var(--red)}
 #score{font-family:var(--big);font-size:clamp(24px,6vw,38px);line-height:1.15}
+#redo{justify-self:start}
 /* Case file */
 #file table{border-collapse:collapse;width:100%;font-size:15px;background:#fff}
 #file th,#file td{border:3px solid var(--ink);padding:10px;text-align:left;vertical-align:top}
@@ -76,6 +77,7 @@ html{scroll-padding-top:64px}
 #file ul,#file ol{margin:0;padding-left:22px;display:grid;gap:10px}
 #file .cap{max-width:none;display:grid;gap:10px}
 @media(max-width:600px){#file thead{display:none}#file tr{display:block;border:3px solid var(--ink);margin-bottom:10px;padding:10px}#file td{display:block;border:0;padding:2px 0}}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .m{display:none}@media(max-width:600px){.m{display:inline}}
 /* Interactive scenes: buttons and result box */
 .gb{border:3px solid var(--ink);background:#fff;color:var(--ink);padding:8px 16px}.gb.red{background:var(--red)}.gb.ink{background:var(--ink);color:#fff}.gb:disabled{cursor:default;opacity:.55}.gb.ink:disabled{opacity:1}
@@ -240,7 +242,7 @@ article details{border:3px solid var(--ink);background:#fff;padding:4px 18px 14p
 </section>
 
 <footer class="band wide night stack">
-<p>Incident Cards is an independent educational project, not affiliated with the organizations it covers. All content is still under review.</p>
+<p>Incident Cards is an independent educational project, not affiliated with the organizations it covers. The facts in each case file were checked against their sources. The episodes are still under review.</p>
 <p style="font-size:14px">Text and drawings are licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. <a href="https://github.com/benatich/incident-cards-public">See the project or report an error</a>.</p>
 <p style="font-size:14px">MITRE ATT&amp;CK® is a trademark of The MITRE Corporation.</p>
 </footer>

@@ -68,6 +68,7 @@ html{scroll-padding-top:64px}
 #qz fieldset button{text-align:left;border:3px solid var(--ink);background:#fff;padding:12px 16px}
 #qz button:disabled{cursor:default;color:var(--ink)}#qz button.ok{background:var(--ink)!important;color:#fff!important}#qz button.ko{background:var(--red)}
 #score{font-family:var(--big);font-size:clamp(24px,6vw,38px);line-height:1.15}
+#redo{justify-self:start}
 /* Case file */
 #file table{border-collapse:collapse;width:100%;font-size:15px;background:#fff}
 #file th,#file td{border:3px solid var(--ink);padding:10px;text-align:left;vertical-align:top}
@@ -75,6 +76,7 @@ html{scroll-padding-top:64px}
 #file ul,#file ol{margin:0;padding-left:22px;display:grid;gap:10px}
 #file .cap{max-width:none;display:grid;gap:10px}
 @media(max-width:600px){#file thead{display:none}#file tr{display:block;border:3px solid var(--ink);margin-bottom:10px;padding:10px}#file td{display:block;border:0;padding:2px 0}}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .m{display:none}@media(max-width:600px){.m{display:inline}}
 /* Interactive scenes: buttons and result box */
 .gb{border:3px solid var(--ink);background:#fff;color:var(--ink);padding:8px 16px}.gb.red{background:var(--red)}.gb.ink{background:var(--ink);color:#fff}.gb:disabled{cursor:default;opacity:.55}.gb.ink:disabled{opacity:1}
@@ -174,6 +176,7 @@ html{scroll-padding-top:64px}
 #bars{display:flex;align-items:flex-end;gap:3px;height:190px;border-bottom:5px solid var(--ink)}
 #bars button{flex:1;min-width:0;height:100%;padding:0;border:0;background:none;display:flex;align-items:flex-end}
 #bars i{display:block;width:100%;background:var(--ink)}#bars button:hover i,#bars .hit i{background:var(--red)}
+#nums{border:3px solid var(--ink);background:#fff;padding:0 14px 14px;font-size:14px}#nums summary{min-height:48px;padding:12px 0;font-weight:800;font-size:16px;cursor:pointer}#nums table{border-collapse:collapse;width:100%;margin-top:10px;font-size:13px}#nums tbody th{white-space:nowrap}@media(max-width:360px){#nums{padding-inline:8px}#nums table{font-size:12px}#nums th,#nums td{padding-inline:2px}}#nums th,#nums td{border:2px solid var(--ink);padding:5px 4px;text-align:left}#nums thead th{background:var(--ink);color:#fff}
 .ax{display:flex;justify-content:space-between;font-size:14px}
 #tools{display:grid;gap:12px}#tools button{display:grid;grid-template-columns:minmax(0,1fr) 46%;gap:12px;align-items:end;text-align:left;padding:12px 16px}
 #tools span span{display:block;font-weight:500;font-size:14px}.sp{display:flex;align-items:flex-end;gap:2px;height:46px}.sp i{flex:1;background:currentColor}
@@ -183,6 +186,7 @@ html{scroll-padding-top:64px}
 <div class="say">“I’m Ava. Something is off in the customer database today. Can you see it?”</div>
 <div id="dash"><h3 id="ask" tabindex="-1">Step 1. Tap the hour that looks wrong.</h3><div id="bars"></div><div class="ax"><span>midnight</span><span>noon</span><span>11 p.m.</span></div></div>
 <div id="tools" hidden></div>
+<details id="nums" hidden><summary>Compare the numbers in a table</summary><p>Database: thousands of queries per hour. Tools: activity from 0 to 100, each on its own scale. All figures are invented.</p><div></div></details>
 <div class="gbox" id="out" aria-live="polite" hidden></div>
 <details class="k act"><summary>Dramatized</summary><p>The charts, hours and tool names are invented. WorkOS gives no hourly figures.</p></details>
 </section>
@@ -246,10 +250,10 @@ html{scroll-padding-top:64px}
 <li><b>High:</b> the documented action matches MITRE’s description.</li>
 <li><b>Medium:</b> it matches only in part, or the source leaves a detail open.</li>
 <li><b>—</b> no code assigned, so nothing to rate.</li></ul></div>
-<table><thead><tr><th>Attack step</th><th>ATT&amp;CK</th><th>Mapping confidence</th></tr></thead><tbody>
-<tr><td><b>The agent reaches an old internal tool exposed to the internet</b></td><td>No code assigned</td><td><span class="m" lang="en">Mapping confidence: </span>—</td></tr>
-<tr><td><b>It gets in with a weak credential meant for development</b></td><td>No code assigned</td><td><span class="m" lang="en">Mapping confidence: </span>—</td></tr>
-<tr><td><b>It copies sales and support records in bulk</b></td><td><a href="https://attack.mitre.org/techniques/T1119/">T1119</a></td><td><span class="m" lang="en">Mapping confidence: </span>High</td></tr>
+<table><thead><tr><th>Attack step</th><th>Source</th><th>ATT&amp;CK</th><th>Mapping confidence</th></tr></thead><tbody>
+<tr><td><b>The agent reaches an old internal tool exposed to the internet</b></td><td><span class="m">Source: </span><a href="https://workos.com/security/bulletins/update-for-october-30th-2026-data-security-incident">[2]</a> Root Cause</td><td>No code assigned</td><td><span class="m" lang="en">Mapping confidence: </span>—</td></tr>
+<tr><td><b>It gets in with a weak credential meant for development</b></td><td><span class="m">Source: </span><a href="https://workos.com/security/bulletins/update-for-october-30th-2026-data-security-incident">[2]</a> Response and Root Cause</td><td>No code assigned</td><td><span class="m" lang="en">Mapping confidence: </span>—</td></tr>
+<tr><td><b>It copies sales and support records in bulk</b></td><td><span class="m">Source: </span><a href="https://workos.com/security/bulletins/update-for-october-30th-2026-data-security-incident">[2]</a> Response and Impact</td><td><a href="https://attack.mitre.org/techniques/T1119/">T1119</a> Automated Collection</td><td><span class="m" lang="en">Mapping confidence: </span>High</td></tr>
 </tbody></table>
 <div class="cap"><h3>How could you spot it?</h3><ul><li><b>Unusually high use of the customer database.</b> An employee noticed this signal during the incident, after the copying had ended.</li><li><b>Two spikes at the same time.</b> One in a tool, one in the service behind it. We propose this lead from the monitoring gaps WorkOS described.</li></ul></div>
 <div class="cap"><h3>What to remember</h3><ol><li>An automated agent can find a forgotten door. So close the ones you forgot.</li><li>A strange peak in one system may come from another. Follow it back.</li><li>Keep your logs: they let you check a story instead of just believing it.</li></ol></div>
@@ -259,12 +263,15 @@ html{scroll-padding-top:64px}
 <li>[2] <a href="https://workos.com/security/bulletins/update-for-october-30th-2026-data-security-incident">WorkOS, Update for October 30th, 2026 Data Security Incident</a></li>
 <li>[3] <a href="https://attack.mitre.org/techniques/T1119/">MITRE ATT&amp;CK, T1119 Automated Collection</a></li>
 </ul></div>
+<div class="cap" id="status"><h3>What has been reviewed?</h3>
+<p><b>Case file (the facts):</b> Facts checked against the sources on December 28, 2026. No independent review is recorded.</p>
+<p><b>Episode (story, drawings, game):</b> still under review.</p></div>
 </section>
 
 <footer class="band night stack">
 <h2>Next episode: The mole in the machine</h2>
 <p>Kernel, 2026. A stolen key opens a logbook. Then something starts digging.</p>
-<p style="font-size:14px">Independent educational project, not affiliated with WorkOS. Episode under review. MITRE ATT&amp;CK® is a trademark of The MITRE Corporation.</p>
+<p style="font-size:14px">Independent educational project, not affiliated with WorkOS. MITRE ATT&amp;CK® is a trademark of The MITRE Corporation.</p>
 <p><a href="../cards/INC-0006.html">Read the full case file</a></p>
 <p><a class="go" href="INC-0007.html">Read the next episode</a></p>
 </footer>
@@ -278,28 +285,36 @@ addEventListener('scroll',()=>{line.style.transform=`scaleX(${scrollY/(R.scrollH
 
 // Quiz: the build script writes the questions; data-ok is the index of the right answer.
 const got=new Map(),forms=[...document.querySelectorAll('#qz fieldset')];
+const redo=document.createElement('button');redo.className='gb red';redo.id='redo';redo.hidden=true;redo.innerHTML=t(['Recommencer le quiz','Try the quiz again']);$('score').after(redo);
+redo.onclick=()=>{got.clear();$('score').textContent='';redo.hidden=true;
+ for(const f of forms){f.querySelector('p').hidden=true;for(const b of f.querySelectorAll('button')){b.disabled=false;b.classList.remove('ok','ko')}}
+ forms[0].querySelector('button').focus()};
 for(const f of forms)f.onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;
  const all=[...f.querySelectorAll('button')],ok=+f.dataset.ok,j=all.indexOf(b);got.set(f,j===ok);
  all.forEach((x,k)=>{x.disabled=true;if(k===ok)x.classList.add('ok');else if(k===j)x.classList.add('ko')});
  const p=f.querySelector('p');p.querySelector('b').innerHTML=t(j===ok?['Exact.','Correct.']:['Raté.','Missed.']);p.hidden=false;
  if(got.size===forms.length){const s=[...got.values()].filter(Boolean).length,n=forms.length;
+  redo.hidden=false;
   $('score').innerHTML=`${s} / ${n}. `+t(s===n?['Rien ne t’échappe.','Nothing gets past you.']:s>=n/2?['Presque. Relis le dossier et reviens.','Close. Read the case file and come back.']:['Remonte la page, tout y est&nbsp;!','Scroll back up, it’s all there!'])}};
 // Dashboard scene: find the odd hour, then the tool with a spike at the same time. All figures are invented.
 const day=[3,2,2,3,2,3,6,14,26,34,38,36,28,33,37,35,88,24,12,8,6,5,4,3],odd=16;
-const tools=[['Email campaigns','Sends newsletters',[2,2,2,2,2,2,4,8,30,62,30,12,8,6,6,5,5,4,3,2,2,2,2,2]],
- ['Old account lookup','Forgotten tool, still online',[1,1,1,1,1,1,1,2,3,3,4,3,2,3,3,4,90,6,1,1,1,1,1,1]],
- ['Meeting notes','Used all day',[2,2,2,2,2,2,5,20,34,40,42,38,30,40,42,40,36,20,8,4,2,2,2,2]]];
+const tools=[['Email campaigns','Sends newsletters',[2,2,2,2,2,2,4,8,30,62,30,12,8,6,6,5,5,4,3,2,2,2,2,2],'Email'],
+ ['Old account lookup','Forgotten tool, still online',[1,1,1,1,1,1,1,2,3,3,4,3,2,3,3,4,90,6,1,1,1,1,1,1],'Lookup'],
+ ['Meeting notes','Used all day',[2,2,2,2,2,2,5,20,34,40,42,38,30,40,42,40,36,20,8,4,2,2,2,2],'Notes']];
+// Same figures as the charts, for readers who can't see or compare the shapes.
+const table=()=>`<table><thead><tr><th scope="col">Hour</th><th scope="col">Database</th>${tools.map(x=>`<th scope="col">${x[3]}</th>`).join('')}</tr></thead><tbody>${day.map((v,i)=>`<tr><th scope="row">${hour(i)}</th><td>${v}</td>${tools.map(x=>`<td>${x[2][i]}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+const sum=v=>{const m=Math.max(...v);return `Busiest hour: ${hour(v.indexOf(m))}, ${m} out of 100. At ${hour(odd)}: ${v[odd]} out of 100.`};
 const hour=h=>`${h%12||12} ${h<12?'a.m.':'p.m.'}`;
 const say=(h,p,again)=>{$('out').innerHTML=`<h3>${h}</h3><p>${p}</p>${again?'<button class="gb ink" id="again">Start over</button>':''}`;$('out').hidden=false;
  if(again)$('again').onclick=()=>{start();$('dash').scrollIntoView({block:'center'})};$('out').scrollIntoView({block:'nearest'})};
-const start=()=>{$('out').hidden=true;$('tools').hidden=true;$('ask').textContent='Step 1. Tap the hour that looks wrong.';
+const start=()=>{$('out').hidden=true;$('tools').hidden=true;$('nums').hidden=true;$('nums').open=false;$('ask').textContent='Step 1. Tap the hour that looks wrong.';
  $('bars').innerHTML=day.map((v,i)=>`<button data-i="${i}" aria-label="${hour(i)}, ${v} thousand queries"><i style="height:${v}%"></i></button>`).join('')};
 $('bars').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const i=+b.dataset.i;
  if(i!==odd){say(`${hour(i)} looks normal.`,'Busy during office hours, quiet at night. Look for the bar that breaks the pattern.');return}
  b.classList.add('hit');for(const x of $('bars').children)x.disabled=true;$('out').hidden=true;
  $('ask').textContent='Step 2. Three tools use this database. Tap the one behind the peak.';
- $('tools').innerHTML=tools.map(([n,d,v],k)=>`<button class="gb" data-k="${k}"><span>${n}<span>${d}</span></span><span class="sp" aria-hidden="true">${v.map(x=>`<i style="height:${x}%"></i>`).join('')}</span></button>`).join('');
- $('tools').hidden=false;$('ask').focus()};
+ $('tools').innerHTML=tools.map(([n,d,v],k)=>`<button class="gb" data-k="${k}"><span>${n}<span>${d}</span><span class="vh">${sum(v)}</span></span><span class="sp" aria-hidden="true">${v.map(x=>`<i style="height:${x}%"></i>`).join('')}</span></button>`).join('');
+ $('tools').hidden=false;$('nums').querySelector('div').innerHTML=table();$('nums').hidden=false;$('ask').focus()};
 $('tools').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;
  if(b.dataset.k!=='1'){say('Not that one.','Its busy hours don’t match the peak at 4 p.m. Compare the shapes.');return}
  for(const x of $('tools').children)x.disabled=true;b.classList.add('ink');

@@ -30,7 +30,7 @@ Start with any card below. Each case covers what happened, the techniques that f
 
 ## Found an error?
 
-Open an issue with the card's ID and a source. All content is still under review.
+Open an issue with the card's ID and a source. The facts in each case file were checked against their sources; each card gives the date and says whether an independent review is recorded. The episodes are still under review.
 
 ## License
 

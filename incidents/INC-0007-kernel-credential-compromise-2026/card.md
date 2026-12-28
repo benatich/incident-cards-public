@@ -74,4 +74,6 @@ Based on the reported credential exposure, redact secrets from application logs 
 
 ## Card quality
 
+**Case file status.** Facts checked against the sources on December 28, 2026. No independent review is recorded.
+
 Checked against Kernel's notice on December 28, 2026. Kernel linked the logging and hosting activity to the same actor. The notice does not establish whether the hosting credential came from the downloaded logs or how the original API key was compromised. [1]

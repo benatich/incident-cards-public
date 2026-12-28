@@ -68,6 +68,7 @@ html{scroll-padding-top:64px}
 #qz fieldset button{text-align:left;border:3px solid var(--ink);background:#fff;padding:12px 16px}
 #qz button:disabled{cursor:default;color:var(--ink)}#qz button.ok{background:var(--ink)!important;color:#fff!important}#qz button.ko{background:var(--red)}
 #score{font-family:var(--big);font-size:clamp(24px,6vw,38px);line-height:1.15}
+#redo{justify-self:start}
 /* Case file */
 #file table{border-collapse:collapse;width:100%;font-size:15px;background:#fff}
 #file th,#file td{border:3px solid var(--ink);padding:10px;text-align:left;vertical-align:top}
@@ -75,6 +76,7 @@ html{scroll-padding-top:64px}
 #file ul,#file ol{margin:0;padding-left:22px;display:grid;gap:10px}
 #file .cap{max-width:none;display:grid;gap:10px}
 @media(max-width:600px){#file thead{display:none}#file tr{display:block;border:3px solid var(--ink);margin-bottom:10px;padding:10px}#file td{display:block;border:0;padding:2px 0}}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .m{display:none}@media(max-width:600px){.m{display:inline}}
 /* Interactive scenes: buttons and result box */
 .gb{border:3px solid var(--ink);background:#fff;color:var(--ink);padding:8px 16px}.gb.red{background:var(--red)}.gb.ink{background:var(--ink);color:#fff}.gb:disabled{cursor:default;opacity:.55}.gb.ink:disabled{opacity:1}
@@ -240,10 +242,10 @@ html{scroll-padding-top:64px}
 <li><b>High:</b> the documented action matches MITRE’s description.</li>
 <li><b>Medium:</b> it matches only in part, or the source leaves a detail open.</li>
 <li><b>—</b> no code assigned, so nothing to rate.</li></ul></div>
-<table><thead><tr><th>Attack step</th><th>ATT&amp;CK</th><th>Mapping confidence</th></tr></thead><tbody>
-<tr><td><b>The attacker logs in with compromised staff accounts</b></td><td><a href="https://attack.mitre.org/techniques/T1078/">T1078</a></td><td><span class="m" lang="en">Mapping confidence: </span>High</td></tr>
-<tr><td><b>Automated requests copy E-Contact records</b></td><td><a href="https://attack.mitre.org/techniques/T1119/">T1119</a></td><td><span class="m" lang="en">Mapping confidence: </span>High</td></tr>
-<tr><td><b>Data leaves the network. Details are blacked out in the public report</b></td><td>No code assigned</td><td><span class="m" lang="en">Mapping confidence: </span>—</td></tr>
+<table><thead><tr><th>Attack step</th><th>Source</th><th>ATT&amp;CK</th><th>Mapping confidence</th></tr></thead><tbody>
+<tr><td><b>The attacker logs in with compromised staff accounts</b></td><td><span class="m">Source: </span><a href="https://cyber.gouv.fr/documents/821/20260923_NP_TLPCLEAR_ANSSI_Rapport_incident_DGFIP.pdf">[1]</a> pp. 15–17</td><td><a href="https://attack.mitre.org/techniques/T1078/">T1078</a> Valid Accounts</td><td><span class="m" lang="en">Mapping confidence: </span>High</td></tr>
+<tr><td><b>Automated requests copy E-Contact records</b></td><td><span class="m">Source: </span><a href="https://cyber.gouv.fr/documents/821/20260923_NP_TLPCLEAR_ANSSI_Rapport_incident_DGFIP.pdf">[1]</a> pp. 17–19</td><td><a href="https://attack.mitre.org/techniques/T1119/">T1119</a> Automated Collection</td><td><span class="m" lang="en">Mapping confidence: </span>High</td></tr>
+<tr><td><b>Data leaves the network. Details are blacked out in the public report</b></td><td><span class="m">Source: </span><a href="https://cyber.gouv.fr/documents/821/20260923_NP_TLPCLEAR_ANSSI_Rapport_incident_DGFIP.pdf">[1]</a> pp. 17–19</td><td>No code assigned</td><td><span class="m" lang="en">Mapping confidence: </span>—</td></tr>
 </tbody></table>
 <div class="cap"><h3>How could you spot it?</h3><ul><li><b>Unusual searches.</b> This signal was seen during the incident and created a ticket.</li><li><b>Odd login, then a flood.</b> A strange connection followed by a huge number of requests from the same account. We propose this lead from signals ANSSI found afterwards.</li></ul></div>
 <div class="cap"><h3>What to remember</h3><ol><li>A new password doesn’t always log out the person already inside.</li><li>An alarm on one door says nothing about the others.</li><li>When an account is compromised, look at everything it did, everywhere.</li></ol></div>
@@ -252,12 +254,15 @@ html{scroll-padding-top:64px}
 <li>[1] <a href="https://cyber.gouv.fr/documents/821/20260923_NP_TLPCLEAR_ANSSI_Rapport_incident_DGFIP.pdf">ANSSI, incident report no. 3033, September 23, 2026 (PDF, in French)</a></li>
 <li>[2] <a href="https://attack.mitre.org/techniques/T1078/">MITRE ATT&amp;CK, T1078 Valid Accounts</a></li>
 </ul></div>
+<div class="cap" id="status"><h3>What has been reviewed?</h3>
+<p><b>Case file (the facts):</b> Facts checked against the sources on December 28, 2026. An independent review was recorded on November 12, 2026. The case file has been updated since.</p>
+<p><b>Episode (story, drawings, game):</b> still under review.</p></div>
 </section>
 
 <footer class="band night stack">
 <h2>Next episode: The AI that left the sandbox</h2>
 <p>WorkOS, 2026. A test robot goes for a walk.</p>
-<p style="font-size:14px">Independent educational project, not affiliated with DGFiP or ANSSI. Episode under review. MITRE ATT&amp;CK® is a trademark of The MITRE Corporation.</p>
+<p style="font-size:14px">Independent educational project, not affiliated with DGFiP or ANSSI. MITRE ATT&amp;CK® is a trademark of The MITRE Corporation.</p>
 <p><a href="../cards/INC-0005.html">Read the full case file</a></p>
 <p><a class="go" href="INC-0006.html">Read the next episode</a></p>
 </footer>
@@ -271,11 +276,16 @@ addEventListener('scroll',()=>{line.style.transform=`scaleX(${scrollY/(R.scrollH
 
 // Quiz: the build script writes the questions; data-ok is the index of the right answer.
 const got=new Map(),forms=[...document.querySelectorAll('#qz fieldset')];
+const redo=document.createElement('button');redo.className='gb red';redo.id='redo';redo.hidden=true;redo.innerHTML=t(['Recommencer le quiz','Try the quiz again']);$('score').after(redo);
+redo.onclick=()=>{got.clear();$('score').textContent='';redo.hidden=true;
+ for(const f of forms){f.querySelector('p').hidden=true;for(const b of f.querySelectorAll('button')){b.disabled=false;b.classList.remove('ok','ko')}}
+ forms[0].querySelector('button').focus()};
 for(const f of forms)f.onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;
  const all=[...f.querySelectorAll('button')],ok=+f.dataset.ok,j=all.indexOf(b);got.set(f,j===ok);
  all.forEach((x,k)=>{x.disabled=true;if(k===ok)x.classList.add('ok');else if(k===j)x.classList.add('ko')});
  const p=f.querySelector('p');p.querySelector('b').innerHTML=t(j===ok?['Exact.','Correct.']:['Raté.','Missed.']);p.hidden=false;
  if(got.size===forms.length){const s=[...got.values()].filter(Boolean).length,n=forms.length;
+  redo.hidden=false;
   $('score').innerHTML=`${s} / ${n}. `+t(s===n?['Rien ne t’échappe.','Nothing gets past you.']:s>=n/2?['Presque. Relis le dossier et reviens.','Close. Read the case file and come back.']:['Remonte la page, tout y est&nbsp;!','Scroll back up, it’s all there!'])}};
 // Ticket scene: the ghost stays until its session is ended, and can return with the old password.
 const acts=[['reset','Reset the password'],['doors','Check what this account does on the other portals'],['kill','End all of its open sessions'],['close','Close the ticket']];

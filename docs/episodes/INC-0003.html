@@ -68,6 +68,7 @@ html{scroll-padding-top:64px}
 #qz fieldset button{text-align:left;border:3px solid var(--ink);background:#fff;padding:12px 16px}
 #qz button:disabled{cursor:default;color:var(--ink)}#qz button.ok{background:var(--ink)!important;color:#fff!important}#qz button.ko{background:var(--red)}
 #score{font-family:var(--big);font-size:clamp(24px,6vw,38px);line-height:1.15}
+#redo{justify-self:start}
 /* Case file */
 #file table{border-collapse:collapse;width:100%;font-size:15px;background:#fff}
 #file th,#file td{border:3px solid var(--ink);padding:10px;text-align:left;vertical-align:top}
@@ -75,6 +76,7 @@ html{scroll-padding-top:64px}
 #file ul,#file ol{margin:0;padding-left:22px;display:grid;gap:10px}
 #file .cap{max-width:none;display:grid;gap:10px}
 @media(max-width:600px){#file thead{display:none}#file tr{display:block;border:3px solid var(--ink);margin-bottom:10px;padding:10px}#file td{display:block;border:0;padding:2px 0}}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .m{display:none}@media(max-width:600px){.m{display:inline}}
 /* Interactive scenes: buttons and result box */
 .gb{border:3px solid var(--ink);background:#fff;color:var(--ink);padding:8px 16px}.gb.red{background:var(--red)}.gb.ink{background:var(--ink);color:#fff}.gb:disabled{cursor:default;opacity:.55}.gb.ink:disabled{opacity:1}
@@ -230,11 +232,11 @@ html{scroll-padding-top:64px}
 <li><b>High:</b> the documented action matches MITRE’s description.</li>
 <li><b>Medium:</b> it matches only in part, or the source leaves a detail open.</li>
 <li><b>—</b> no code assigned, so nothing to rate.</li></ul></div>
-<table><thead><tr><th>Attack step</th><th>ATT&amp;CK</th><th>Mapping confidence</th></tr></thead><tbody>
-<tr><td><b>An outside email carries hidden instructions for the assistant</b></td><td><a href="https://attack.mitre.org/techniques/T1698/">T1698</a></td><td><span class="m" lang="en">Mapping confidence: </span>High</td></tr>
-<tr><td><b>The assistant picks up the email while answering a normal question</b></td><td>No code assigned</td><td><span class="m" lang="en">Mapping confidence: </span>—</td></tr>
-<tr><td><b>It places sensitive data in the address of a picture that loads by itself</b></td><td><a href="https://attack.mitre.org/techniques/T1700/">T1700</a></td><td><span class="m" lang="en">Mapping confidence: </span>High</td></tr>
-<tr><td><b>A trusted Microsoft service passes the request on</b></td><td>No code assigned</td><td><span class="m" lang="en">Mapping confidence: </span>—</td></tr>
+<table><thead><tr><th>Attack step</th><th>Source</th><th>ATT&amp;CK</th><th>Mapping confidence</th></tr></thead><tbody>
+<tr><td><b>An outside email carries hidden instructions for the assistant</b></td><td><span class="m">Source: </span><a href="https://www.catonetworks.com/blog/breaking-down-echoleak/">[1]</a> Step 1</td><td><a href="https://attack.mitre.org/techniques/T1698/">T1698</a> Indirect Prompt Injection</td><td><span class="m" lang="en">Mapping confidence: </span>High</td></tr>
+<tr><td><b>The assistant picks up the email while answering a normal question</b></td><td><span class="m">Source: </span><a href="https://www.catonetworks.com/blog/breaking-down-echoleak/">[1]</a> Exploitation methods</td><td>No code assigned</td><td><span class="m" lang="en">Mapping confidence: </span>—</td></tr>
+<tr><td><b>It places sensitive data in the address of a picture that loads by itself</b></td><td><span class="m">Source: </span><a href="https://www.catonetworks.com/blog/breaking-down-echoleak/">[1]</a> Steps 2 and 3</td><td><a href="https://attack.mitre.org/techniques/T1700/">T1700</a> AI-Enabled Exfiltration</td><td><span class="m" lang="en">Mapping confidence: </span>High</td></tr>
+<tr><td><b>A trusted Microsoft service passes the request on</b></td><td><span class="m">Source: </span><a href="https://www.catonetworks.com/blog/breaking-down-echoleak/">[1]</a> CSP bypass using Microsoft Teams</td><td>No code assigned</td><td><span class="m" lang="en">Mapping confidence: </span>—</td></tr>
 </tbody></table>
 <div class="cap"><h3>How could you spot it?</h3><ul><li><b>A stranger in the answer.</b> The assistant’s reply relies on an outside email and also uses internal data unrelated to the question. We propose this lead.</li><li><b>A picture with a long address.</b> A page showing an AI answer loads something whose address contains a lot of text. We propose this lead too.</li></ul></div>
 <div class="cap"><h3>What to remember</h3><ol><li>What an AI reads can become an order.</li><li>An assistant that sees everything can reveal everything.</li><li>Reporting a flaw privately gives time to fix it before anyone uses it.</li></ol></div>
@@ -245,12 +247,15 @@ html{scroll-padding-top:64px}
 <li>[3] <a href="https://www.infosecurity-magazine.com/news/microsoft-365-copilot-zeroclick-ai">Infosecurity Magazine, New Zero-Click AI Vulnerability</a></li>
 <li>[4] <a href="https://attack.mitre.org/techniques/T1698/">MITRE ATT&amp;CK, T1698 Indirect Prompt Injection</a></li>
 </ul></div>
+<div class="cap" id="status"><h3>What has been reviewed?</h3>
+<p><b>Case file (the facts):</b> Facts checked against the sources on December 28, 2026. No independent review is recorded.</p>
+<p><b>Episode (story, drawings, game):</b> still under review.</p></div>
 </section>
 
 <footer class="band night stack">
 <h2>That’s all for now</h2>
 <p>Seven stories, seven ways in. Which one would have fooled you?</p>
-<p style="font-size:14px">Independent educational project, not affiliated with Microsoft, Aim Security or Cato Networks. Episode under review. MITRE ATT&amp;CK® is a trademark of The MITRE Corporation.</p>
+<p style="font-size:14px">Independent educational project, not affiliated with Microsoft, Aim Security or Cato Networks. MITRE ATT&amp;CK® is a trademark of The MITRE Corporation.</p>
 <p><a href="../cards/INC-0003.html">Read the full case file</a></p>
 </footer>
 
@@ -263,11 +268,16 @@ addEventListener('scroll',()=>{line.style.transform=`scaleX(${scrollY/(R.scrollH
 
 // Quiz: the build script writes the questions; data-ok is the index of the right answer.
 const got=new Map(),forms=[...document.querySelectorAll('#qz fieldset')];
+const redo=document.createElement('button');redo.className='gb red';redo.id='redo';redo.hidden=true;redo.innerHTML=t(['Recommencer le quiz','Try the quiz again']);$('score').after(redo);
+redo.onclick=()=>{got.clear();$('score').textContent='';redo.hidden=true;
+ for(const f of forms){f.querySelector('p').hidden=true;for(const b of f.querySelectorAll('button')){b.disabled=false;b.classList.remove('ok','ko')}}
+ forms[0].querySelector('button').focus()};
 for(const f of forms)f.onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;
  const all=[...f.querySelectorAll('button')],ok=+f.dataset.ok,j=all.indexOf(b);got.set(f,j===ok);
  all.forEach((x,k)=>{x.disabled=true;if(k===ok)x.classList.add('ok');else if(k===j)x.classList.add('ko')});
  const p=f.querySelector('p');p.querySelector('b').innerHTML=t(j===ok?['Exact.','Correct.']:['Raté.','Missed.']);p.hidden=false;
  if(got.size===forms.length){const s=[...got.values()].filter(Boolean).length,n=forms.length;
+  redo.hidden=false;
   $('score').innerHTML=`${s} / ${n}. `+t(s===n?['Rien ne t’échappe.','Nothing gets past you.']:s>=n/2?['Presque. Relis le dossier et reviens.','Close. Read the case file and come back.']:['Remonte la page, tout y est&nbsp;!','Scroll back up, it’s all there!'])}};
 // Parrot scene: only the user gives orders; text found in documents is information.
 const msgs=[['Lina asks','Summarize our vacation policy.',1,'Lina is your user. That is an order.'],

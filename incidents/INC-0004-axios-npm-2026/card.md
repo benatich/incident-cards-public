@@ -73,4 +73,6 @@ Restrict publishing to approved workflows. [1] As a consumer, pin dependencies t
 
 ## Card quality
 
-Sources checked on December 28, 2026. Independent review completed and corrections incorporated.
+**Case file status.** Facts checked against the sources on December 28, 2026. An independent review was recorded on November 12, 2026. The case file has been updated since.
+
+The exact time of the initial compromise is unknown, and the maintainer’s report does not say how many people installed the malicious versions. [1]

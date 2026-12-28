@@ -12,10 +12,10 @@ In its September 19 update, Uber said it had not seen access to production syste
 - **September 16**: Uber says its services are operational and that it has no evidence of access to sensitive user data.
 - **September 19**: Uber details the incident. According to Uber, after the successful login the attacker accessed several employee accounts, gained elevated permissions on several tools (including G-Suite and Slack), posted a message in a company-wide Slack channel, and reconfigured OpenDNS to show an image on some internal sites.
 - Uber also says the attacker downloaded some internal Slack messages, accessed or downloaded information from an internal invoicing tool, and accessed the HackerOne dashboard (the reports accessed having been remediated).
-- Uber cautiously attributes the attack ("we believe") to an individual affiliated with the Lapsus$ group.
+- Uber cautiously attributes the attack ("we believe") to an attacker, or attackers, affiliated with the Lapsus$ group.
 - **Uber's response**: Uber blocked or reset accounts, disabled internal tools, rotated keys, locked the codebase, and required employees to sign in again. Uber says its existing monitoring helped it identify the issue quickly.
 
-Note: secondary sources also report that the attacker contacted the contractor directly by messaging, which Uber's update does not mention. This card therefore leaves it out of the steps table.
+Note: Dark Reading, a secondary source, also reports that the attacker contacted the contractor directly by messaging, which Uber's update does not mention. This card therefore leaves it out of the steps table.
 
 ## Attack steps
 > The ATT&CK codes show how this card classifies the actions described in the sources. “N/A” means no code was assigned to that step. Mapping confidence rates the match between the step and the code, not whether the fact is true. High: the documented action matches MITRE's description of the technique. Medium: it matches only in part, or the source leaves a detail open. A dash means there is no code to rate.
@@ -48,8 +48,11 @@ Note: secondary sources also report that the attacker contacted the contractor d
 
 ## Sources
 - [Uber: Security update](https://www.uber.com/us/en/newsroom/security-update/): primary (company statement, September 19, 2022 update)
-- [NHI Management Group: Uber Breach 2022](https://nhimg.org/uber-breach): secondary (third-party analysis)
+- [Dark Reading: Lapsus$ targeted external contractor with MFA bombing attack](https://www.darkreading.com/cyberattacks-data-breaches/uber-breach-external-contractor-mfa-bombing-attack): secondary (press report)
 - [CISA: Implementing number matching in MFA applications](https://www.cisa.gov/sites/default/files/publications/fact-sheet-implement-number-matching-in-mfa-applications-508c.pdf): defensive guidance
 
 ## Card quality
+
+**Case file status.** Facts checked against the sources on December 28, 2026. No independent review is recorded.
+
 Uber's September 19 update reflects an investigation that was still underway. It describes the account compromise and the response without identifying the monitoring signal.

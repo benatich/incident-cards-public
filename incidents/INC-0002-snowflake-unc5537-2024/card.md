@@ -51,4 +51,7 @@ Mandiant and Snowflake notified about 165 potentially exposed organizations.
 - [Snowflake: detecting and preventing unauthorized access](https://community.snowflake.com/s/question/0D5VI00000Emyl00AB/detecting-and-preventing-unauthorized-user-access): additional vendor guidance cited by Mandiant
 
 ## Card quality
+
+**Case file status.** Facts checked against the sources on December 28, 2026. No independent review is recorded.
+
 Checked against Mandiant's report on December 28, 2026. Its findings describe the customer environments it investigated. The report documents downloads to local directories. The table leaves the transfer unmapped because the evidence cited does not establish an ATT&CK technique for that step.

@@ -69,6 +69,7 @@ html{scroll-padding-top:64px}
 #qz fieldset button{text-align:left;border:3px solid var(--ink);background:#fff;padding:12px 16px}
 #qz button:disabled{cursor:default;color:var(--ink)}#qz button.ok{background:var(--ink)!important;color:#fff!important}#qz button.ko{background:var(--red)}
 #score{font-family:var(--big);font-size:clamp(24px,6vw,38px);line-height:1.15}
+#redo{justify-self:start}
 /* Case file */
 #file table{border-collapse:collapse;width:100%;font-size:15px;background:#fff}
 #file th,#file td{border:3px solid var(--ink);padding:10px;text-align:left;vertical-align:top}
@@ -76,6 +77,7 @@ html{scroll-padding-top:64px}
 #file ul,#file ol{margin:0;padding-left:22px;display:grid;gap:10px}
 #file .cap{max-width:none;display:grid;gap:10px}
 @media(max-width:600px){#file thead{display:none}#file tr{display:block;border:3px solid var(--ink);margin-bottom:10px;padding:10px}#file td{display:block;border:0;padding:2px 0}}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .m{display:none}@media(max-width:600px){.m{display:inline}}
 /* Interactive scenes: buttons and result box */
 .gb{border:3px solid var(--ink);background:#fff;color:var(--ink);padding:8px 16px}.gb.red{background:var(--red)}.gb.ink{background:var(--ink);color:#fff}.gb:disabled{cursor:default;opacity:.55}.gb.ink:disabled{opacity:1}
@@ -154,7 +156,7 @@ article details{border:3px solid var(--ink);background:#fff;padding:4px 18px 14p
 <header id="bar"><a href="../index.html">Incident Cards</a><i></i></header>
 <main id="card">
 <section class="band night"><div class="top"><div class="stack" style="justify-items:start"><h1>Axios (2026) — Two malicious releases on npm</h1>
-<p>Easy · 5 min · In review</p>
+<p>Easy · 5 min · Facts checked December 28, 2026</p>
 <a class="go" href="../episodes/INC-0004.html">Read the manga episode</a></div><div class="art"><svg viewBox="0 0 600 560" aria-hidden="true"><rect width="600" height="560" fill="#ff4050"/>
 <g fill="#0d0c0f" opacity=".16"><path d="M300 290L0 0H70ZM300 290L170 0H250ZM300 290L350 0H430ZM300 290L530 0H600ZM300 290L600 120V200ZM300 290L0 120V200Z"/></g>
 <path d="M0 456H600V560H0Z" fill="#0d0c0f"/><path d="M0 456H600" stroke="#fff" stroke-width="8"/><g fill="none" stroke="#fff" stroke-width="7"><circle cx="70" cy="508" r="24"/><circle cx="185" cy="508" r="24"/><circle cx="300" cy="508" r="24"/><circle cx="415" cy="508" r="24"/><circle cx="530" cy="508" r="24"/></g>
@@ -172,7 +174,7 @@ article details{border:3px solid var(--ink);background:#fff;padding:4px 18px 14p
 <ul><li><b>March 31, 00:21 and around 01:00 UTC.</b> Versions <code>1.14.1</code> and <code>0.30.4</code> are published with a malicious dependency capable of installing remote access malware. [1][2]</li><li><b>Around 01:00 UTC.</b> External detections and community reports begin. The attacker uses the compromised account to delete reports filed on the project's GitHub page. [1]</li><li><b>01:38 UTC.</b> A project collaborator opens a pull request to deprecate the affected versions. They also contact npm. [1]</li><li><b>Around 03:15 UTC, according to Axios.</b> The two versions are removed from the registry. The exact time of the initial compromise remains unknown. [1]</li></ul>
 <h2>Attack steps</h2>
 <p class="cap">The ATT&amp;CK codes show how this card classifies the actions described in the sources. “N/A” means no code was assigned to that step. Mapping confidence rates the match between the step and the code, not whether the fact is true. High: the documented action matches MITRE's description of the technique. Medium: it matches only in part, or the source leaves a detail open. A dash means there is no code to rate.</p>
-<table><thead><tr><th>#</th><th>Documented step</th><th>Source</th><th>ATT&amp;CK technique</th><th>Mapping confidence</th></tr></thead><tbody><tr><td data-l="#">1</td><td data-l="Documented step">The maintainer reports being targeted by a social engineering campaign before the releases.</td><td data-l="Source">[1]</td><td data-l="ATT&amp;CK technique">N/A</td><td data-l="Mapping confidence">—</td></tr><tr><td data-l="#">2</td><td data-l="Documented step">The maintainer’s legitimate account is used to publish to npm.</td><td data-l="Source">[1]</td><td data-l="ATT&amp;CK technique">T1078</td><td data-l="Mapping confidence">high</td></tr><tr><td data-l="#">3</td><td data-l="Documented step">A malicious dependency is added to two Axios releases published on npm.</td><td data-l="Source">[1][2]</td><td data-l="ATT&amp;CK technique">T1195.001</td><td data-l="Mapping confidence">high</td></tr></tbody></table>
+<table><thead><tr><th>#</th><th>Documented step</th><th>Source</th><th>ATT&amp;CK technique</th><th>Mapping confidence</th></tr></thead><tbody><tr><td data-l="#">1</td><td data-l="Documented step">The maintainer reports being targeted by a social engineering campaign before the releases.</td><td data-l="Source">[1]</td><td data-l="ATT&amp;CK technique">N/A</td><td data-l="Mapping confidence">—</td></tr><tr><td data-l="#">2</td><td data-l="Documented step">The maintainer’s legitimate account is used to publish to npm.</td><td data-l="Source">[1]</td><td data-l="ATT&amp;CK technique"><a href="https://attack.mitre.org/techniques/T1078/">T1078</a> Valid Accounts</td><td data-l="Mapping confidence">high</td></tr><tr><td data-l="#">3</td><td data-l="Documented step">A malicious dependency is added to two Axios releases published on npm.</td><td data-l="Source">[1][2]</td><td data-l="ATT&amp;CK technique"><a href="https://attack.mitre.org/techniques/T1195/001/">T1195.001</a> Supply Chain Compromise: Compromise Software Dependencies and Development Tools</td><td data-l="Mapping confidence">high</td></tr></tbody></table>
 <h2>Detection leads</h2>
 <h3>Lead 1 — Unexpected release</h3>
 <ul><li><b>Signal:</b> a new registry version appears without a matching release approved by the project.</li><li><b>Log:</b> npm version history and the build pipeline’s release log.</li><li><b>Visibility condition:</b> keep a record of authorized releases and monitor new versions in the registry.</li><li><b>Status:</b> proposed lead. External reports are documented, and the maintainer says no automated alert of this kind was in place. [1]</li></ul>
@@ -191,7 +193,8 @@ article details{border:3px solid var(--ink);background:#fff;padding:4px 18px 14p
 <h2>Sources</h2>
 <ul><li>[1] <a href="https://github.com/axios/axios/issues/10636">Axios maintainer’s postmortem</a> — primary source.</li><li>[2] <a href="https://content.govdelivery.com/accounts/USDHSCISA/bulletins/413c7a5">CISA alert and recommendations</a> — official advisory.</li><li>MITRE ATT&amp;CK — <a href="https://attack.mitre.org/techniques/T1078/">T1078</a> and <a href="https://attack.mitre.org/techniques/T1195/001/">T1195.001</a>.</li></ul>
 <h2>Card quality</h2>
-<p>Sources checked on December 28, 2026. Independent review completed and corrections incorporated.</p>
+<p><b>Case file status.</b> Facts checked against the sources on December 28, 2026. An independent review was recorded on November 12, 2026. The case file has been updated since.</p>
+<p>The exact time of the initial compromise is unknown, and the maintainer’s report does not say how many people installed the malicious versions. [1]</p>
 </article></section>
 <footer class="band night"><p><a href="../index.html">Back to all cases</a></p></footer>
 </main>
