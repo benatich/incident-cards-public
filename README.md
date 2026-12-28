@@ -2,6 +2,10 @@
 
 **Learn cybersecurity through real incidents, one page at a time.**
 
+## [Read on the website](https://benatich.github.io/incident-cards-public/)
+
+Nothing to download. Start with the manga episode *Approve?*, about the 2022 Uber incident, then open the case files.
+
 Start with any card below. Each case covers what happened, the techniques that fit the documented activity, and what defenders can learn. The detection sections distinguish observed signals from proposed monitoring.
 
 ## Browse the cards
@@ -13,3 +17,13 @@ Start with any card below. Each case covers what happened, the techniques that f
 | INC-0004 | [Axios (2026) — Two malicious releases on npm](incidents/INC-0004-axios-npm-2026/card.md) | 2026-03-31 | Open-source software | 🟢 Easy | [T1078](https://attack.mitre.org/techniques/T1078/), [T1195.001](https://attack.mitre.org/techniques/T1195/001/) |
 | INC-0005 | [DGFiP (2026) — Taxpayer records stolen from E-Contact](incidents/INC-0005-dgfip-e-contact-2026/card.md) | 2026-05 | Public administration | 🟡 Intermediate | [T1078](https://attack.mitre.org/techniques/T1078/), [T1119](https://attack.mitre.org/techniques/T1119/) |
 | INC-0006 | [WorkOS (2026) — Unusual CRM queries expose a data incident](incidents/INC-0006-workos-internal-tool-2026/card.md) | 2026-10 | Identity and authentication | 🟡 Intermediate | [T1119](https://attack.mitre.org/techniques/T1119/) |
+
+## Found an error?
+
+Open an issue with the card's ID and a source. All content is still under review.
+
+## License
+
+Text and drawings are licensed under [CC BY 4.0](LICENSE-CONTENT.md). Code is licensed under [MIT](LICENSE).
+
+This is an independent educational project, not affiliated with the organizations it covers. MITRE ATT&CK® is a trademark of The MITRE Corporation.
