@@ -81,6 +81,15 @@ html{scroll-padding-top:64px}
 /* Interactive scenes: buttons and result box */
 .gb{border:3px solid var(--ink);background:#fff;color:var(--ink);padding:8px 16px}.gb.red{background:var(--red)}.gb.ink{background:var(--ink);color:#fff}.gb:disabled{cursor:default;opacity:.55}.gb.ink:disabled{opacity:1}
 .gbox{border:5px solid var(--ink);background:#fff;padding:20px;display:grid;gap:10px}.gbox .gb{justify-self:start}
+/* Quiz with cases, and the resume banner */
+#qz .ctx{font-size:15px;font-weight:800}
+#qz button.half{background:repeating-linear-gradient(45deg,#fff 0 7px,#c9c7cc 7px 9px)}
+#qz .fb{border-top:5px solid var(--ink);margin-top:6px;padding-top:14px;display:grid;gap:12px;outline:none}
+#qz .fb .you{font-size:18px}#qz .fb summary{min-height:44px;padding:10px 0;font-weight:800;cursor:pointer}
+#qz .fb ul{margin:0;padding-left:20px;display:grid;gap:12px}#qz .fb li b{display:block}
+#again-quiz{display:flex;flex-wrap:wrap;gap:12px}
+#resume{position:fixed;z-index:10;left:12px;right:12px;bottom:12px;max-width:520px;margin:auto;border:5px solid var(--ink);background:#fff;color:var(--ink);box-shadow:0 0 0 4px #fff;padding:16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+#resume p,#resume small{width:100%}#resume small{font-size:14px}
 </style>
 <style>.go{display:inline-flex;align-items:center;min-height:56px;padding:8px 24px;background:var(--red);color:var(--ink);border:4px solid #fff;font-weight:800;font-size:18px;text-decoration:none}</style>
 </head>
@@ -302,12 +311,12 @@ html{scroll-padding-top:64px}
 </section>
 
 <section class="band paper stack" id="qz">
-<h2>Final boss: four questions</h2>
+<h2>Final boss: four cases</h2>
 <div class="stack">
-<fieldset data-ok="1"><legend>How did the attacker likely get the password?</legend><button>By guessing it after thousands of tries</button><button>By buying it, after a personal device was infected</button><button>By asking Uber’s support team</button><p role="status" hidden><b></b> Uber describes a likely purchase on the dark web, following malware.</p></fieldset>
-<fieldset data-ok="0"><legend>You get ten login requests you didn’t start. What do you do?</legend><button>Deny, alert security, change my password</button><button>Accept one to make it stop</button><button>Switch the phone off and forget about it</button><p role="status" hidden><b></b> Those requests are a clue: someone may already have your password.</p></fieldset>
-<fieldset data-ok="2"><legend>Why does number matching help?</legend><button>It makes the password longer</button><button>It hides the phone from the attacker</button><button>You need a number shown on the login screen</button><p role="status" hidden><b></b> Without seeing that screen, you can’t approve by reflex.</p></fieldset>
-<fieldset data-ok="1"><legend>How did the attacker move to the other accounts?</legend><button>Through the same MFA fatigue</button><button>Uber doesn’t say</button><button>By hacking the customer app</button><p role="status" hidden><b></b> A good investigator says “we don’t know” instead of making it up.</p></fieldset>
+<fieldset><legend>You denied six login requests you didn’t start. They stopped. What now?</legend><button data-r="no">Nothing. Denying them worked.</button><button data-r="part">Change your password and go back to sleep.</button><button data-r="best">Report it to security and change your password.</button><button data-r="no">Mute the app until the morning.</button><div class="fb" tabindex="-1" hidden><p class="you"></p><p class="top"></p><details><summary>Compare the four answers</summary><ul><li><b>Nothing. Denying them worked.</b> <span>It did, for now. But those requests often mean that someone already has your password. They can try again tonight.</span></li><li><b>Change your password and go back to sleep.</b> <span>The stolen password stops working, which is good. But nobody at work knows about the attempts, so nobody checks for other traces.</span></li><li><b>Report it to security and change your password.</b> <span>The password is replaced, and the team can look into it. CISA tells people who deny a request to alert their security team [2]. The limit: the team still has to check that nobody got in earlier.</span></li><li><b>Mute the app until the morning.</b> <span>You’d sleep better. But the password is still out there, and your only warning is now silent.</span></li></ul></details></div></fieldset>
+<fieldset><legend>You’re on the security team. Which account do you check first?</legend><p class="ctx">Last night’s log. Names and numbers are invented.</p><button data-r="part">Ana: 1 request denied, then 1 approved, on her usual laptop.</button><button data-r="best">Ben: 9 requests denied in 30 minutes, then 1 approved, on an unknown device.</button><button data-r="part">Chloe: 12 wrong passwords, no request sent.</button><button data-r="part">Dev: 1 request approved at 3 a.m., on his usual laptop.</button><div class="fb" tabindex="-1" hidden><p class="you"></p><p class="top"></p><details><summary>Compare the four answers</summary><ul><li><b>Ana: 1 request denied, then 1 approved, on her usual laptop.</b> <span>Maybe a wrong tap, corrected a minute later. Worth a look, but not the first one.</span></li><li><b>Ben: 9 requests denied in 30 minutes, then 1 approved, on an unknown device.</b> <span>A burst, then a yes, then a device nobody knows: the pattern of this story. The limit: it could be Ben setting up a new phone. Call him on a number you already have, and ask.</span></li><li><b>Chloe: 12 wrong passwords, no request sent.</b> <span>Someone may be guessing her password, so keep watching. But the first lock held: nobody got as far as her phone.</span></li><li><b>Dev: 1 request approved at 3 a.m., on his usual laptop.</b> <span>An odd hour proves little by itself. People travel and work late. It becomes serious when other clues point the same way.</span></li></ul></details></div></fieldset>
+<fieldset><legend>Tonight, the attacker floods you with requests. Tomorrow, they build a fake login page. Which protection holds up best against both?</legend><button data-r="no">A longer password</button><button data-r="part">Number matching in the app</button><button data-r="part">A limit on the number of requests</button><button data-r="best">A security key</button><div class="fb" tabindex="-1" hidden><p class="you"></p><p class="top"></p><details><summary>Compare the four answers</summary><ul><li><b>A longer password</b> <span>It helps against guessing. But this password was stolen, not guessed, and a fake page would collect the new one too.</span></li><li><b>Number matching in the app</b> <span>It stops the flood: you can’t approve without the number on the login screen. But CISA lists it as vulnerable to phishing [3], so a convincing fake page is still a danger.</span></li><li><b>A limit on the number of requests</b> <span>Less noise, less pressure. But one tired yes is still enough, and a fake page doesn’t need a flood.</span></li><li><b>A security key</b> <span>Nobody can flood it with requests from a distance, and it only answers the real site. CISA ranks this kind of MFA first [3]. The limit: keys must be handed out, and people lose them.</span></li></ul></details></div></fieldset>
+<fieldset><legend>A friend says: “They used MFA fatigue to get into every Uber account.” What do you answer?</legend><button data-r="best">Not proven. Uber only describes it for the first account.</button><button data-r="no">Right. If it worked once, they did it again.</button><button data-r="no">Wrong. The other accounts had no MFA.</button><button data-r="part">Nobody knows how they got in at all.</button><div class="fb" tabindex="-1" hidden><p class="you"></p><p class="top"></p><details><summary>Compare the four answers</summary><ul><li><b>Not proven. Uber only describes it for the first account.</b> <span>Uber says the attacker then reached several other employee accounts, without saying how [1]. A good investigator stops where the evidence stops.</span></li><li><b>Right. If it worked once, they did it again.</b> <span>It sounds logical, but it’s a guess. Uber’s update doesn’t say it [1].</span></li><li><b>Wrong. The other accounts had no MFA.</b> <span>That’s a guess too. Uber’s update doesn’t say it [1].</span></li><li><b>Nobody knows how they got in at all.</b> <span>Doubt is healthy, but this goes too far. Uber does describe the first login: repeated requests, then one accepted [1].</span></li></ul></details></div></fieldset>
 </div>
 <div id="score" aria-live="polite"></div>
 </section>
@@ -363,19 +372,41 @@ const t=a=>a[1]; // strings are [french, english]
 const line=document.querySelector('#bar i');
 addEventListener('scroll',()=>{line.style.transform=`scaleX(${scrollY/(R.scrollHeight-innerHeight)})`},{passive:true});
 
-// Quiz: the build script writes the questions; data-ok is the index of the right answer.
-const got=new Map(),forms=[...document.querySelectorAll('#qz fieldset')];
-const redo=document.createElement('button');redo.className='gb red';redo.id='redo';redo.hidden=true;redo.innerHTML=t(['Recommencer le quiz','Try the quiz again']);$('score').after(redo);
-redo.onclick=()=>{got.clear();$('score').textContent='';redo.hidden=true;
- for(const f of forms){f.querySelector('p').hidden=true;for(const b of f.querySelectorAll('button')){b.disabled=false;b.classList.remove('ok','ko')}}
- forms[0].querySelector('button').focus()};
-for(const f of forms)f.onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;
- const all=[...f.querySelectorAll('button')],ok=+f.dataset.ok,j=all.indexOf(b);got.set(f,j===ok);
- all.forEach((x,k)=>{x.disabled=true;if(k===ok)x.classList.add('ok');else if(k===j)x.classList.add('ko')});
- const p=f.querySelector('p');p.querySelector('b').innerHTML=t(j===ok?['Exact.','Correct.']:['Raté.','Missed.']);p.hidden=false;
- if(got.size===forms.length){const s=[...got.values()].filter(Boolean).length,n=forms.length;
-  redo.hidden=false;
-  $('score').innerHTML=`${s} / ${n}. `+t(s===n?['Rien ne t’échappe.','Nothing gets past you.']:s>=n/2?['Presque. Relis le dossier et reviens.','Close. Read the case file and come back.']:['Remonte la page, tout y est&nbsp;!','Scroll back up, it’s all there!'])}};
+// Quiz with cases: every answer has its own explanation, and only the missed cases can be replayed.
+const save=(k,v)=>{try{v===null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v))}catch{}};
+const load=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}};
+const page=location.pathname.split('/').pop()||'episode',forms=[...document.querySelectorAll('#qz fieldset')],total=forms.length;
+const won=new Set((load('ic-quiz-'+page)||[]).filter(i=>i<total));let round=new Set(forms);
+const words={best:'Best choice.',part:'Partly right.',no:'Risky.'};
+const reset=list=>{round=new Set(list);$('score').textContent='';$('again-quiz').hidden=true;
+ for(const f of forms){f.hidden=!round.has(f);f.classList.remove('done');f.querySelector('.fb').hidden=true;f.querySelector('details').open=false;
+  for(const b of f.querySelectorAll('button')){b.disabled=false;b.classList.remove('ok','ko','half')}}};
+const missed=()=>forms.filter((f,i)=>!won.has(i));
+const buttons=()=>{const m=missed().length;$('only').hidden=!m||m===total;$('only').textContent=m===1?'Replay the one I missed':`Replay the ${m} I missed`;$('again-quiz').hidden=false};
+$('score').insertAdjacentHTML('afterend','<div id="again-quiz" hidden><button class="gb red" id="only"></button><button class="gb" id="all">Start all over</button></div>');
+$('only').onclick=()=>{reset(missed());[...round][0].querySelector('button').focus()};
+$('all').onclick=()=>{won.clear();save('ic-quiz-'+page,null);reset(forms);forms[0].querySelector('button').focus()};
+for(const [i,f] of forms.entries())f.onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;
+ const all=[...f.querySelectorAll('button')],notes=[...f.querySelectorAll('.fb li')],r=b.dataset.r,j=all.indexOf(b),k=all.findIndex(x=>x.dataset.r==='best');
+ for(const x of all)x.disabled=true;all[k].classList.add('ok');if(r!=='best')b.classList.add(r==='part'?'half':'ko');
+ const why=n=>notes[n].querySelector('span').innerHTML,fb=f.querySelector('.fb');
+ fb.querySelector('.you').innerHTML=`<b>${words[r]}</b> ${why(j)}`;
+ const top=fb.querySelector('.top');top.hidden=r==='best';top.innerHTML=r==='best'?'':`<b>Best choice: “${all[k].textContent}”</b> ${why(k)}`;
+ fb.hidden=false;f.classList.add('done');r==='best'?won.add(i):won.delete(i);save('ic-quiz-'+page,[...won]);
+ if([...round].every(x=>x.classList.contains('done'))){const n=won.size;
+  $('score').textContent=n===total?`${n} / ${total}. You think like an investigator.`:`${n} / ${total} so far. Read why, then replay the ones you missed.`;buttons()}
+ fb.focus({preventScroll:true});fb.scrollIntoView({block:'nearest'})};
+if(won.size&&won.size<total){$('score').textContent=`Last time: ${won.size} / ${total}.`;buttons()}
+
+// Resume: remember the last scene in this browser only.
+const scenes=[...document.querySelectorAll('section')],stop=scenes.findIndex(s=>s.id==='qz'),spot=load('ic-read-'+page);
+if(spot>1&&spot<=stop&&!location.hash&&scrollY<200){
+ const h=scenes[spot].querySelector('h2');document.body.insertAdjacentHTML('beforeend',`<div id="resume" role="region" aria-label="Resume reading"><p>You stopped at <b></b></p><button class="gb red" id="goon">Continue</button><button class="gb" id="nope">Start from the top</button><small>Saved in this browser only.</small></div>`);
+ $('resume').querySelector('b').textContent=h.textContent;h.tabIndex=-1;
+ $('goon').onclick=()=>{$('resume').remove();h.scrollIntoView();h.focus({preventScroll:true})};
+ $('nope').onclick=()=>{$('resume').remove();save('ic-read-'+page,null)}}
+let wait;addEventListener('scroll',()=>{clearTimeout(wait);wait=setTimeout(()=>{if($('resume')){if(scrollY<innerHeight)return;$('resume').remove()}
+ let i=0;scenes.forEach((s,k)=>{if(s.getBoundingClientRect().top<innerHeight/2)i=k});save('ic-read-'+page,i>stop?null:i)},250)},{passive:true});
 // Phone scene: deny, approve or alert. Uses $ and t from story.js.
 const msgs=[['Quelqu’un veut se connecter à ton compte.','Someone wants to log in to your account.'],
 ['Encore une. Bizarre.','Another one. Weird.'],
