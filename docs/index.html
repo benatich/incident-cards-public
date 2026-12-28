@@ -75,6 +75,9 @@ details.k{justify-self:start;max-width:560px;font-size:15px}
 #file .cap{max-width:none;display:grid;gap:10px}
 @media(max-width:600px){#file thead{display:none}#file tr{display:block;border:3px solid var(--ink);margin-bottom:10px;padding:10px}#file td{display:block;border:0;padding:2px 0}}
 .m{display:none}@media(max-width:600px){.m{display:inline}}
+/* Interactive scenes: buttons and result box */
+.gb{border:3px solid var(--ink);background:#fff;color:var(--ink);padding:8px 16px}.gb.red{background:var(--red)}.gb.ink{background:var(--ink);color:#fff}.gb:disabled{cursor:default;opacity:.55}.gb.ink:disabled{opacity:1}
+.gbox{border:5px solid var(--ink);background:#fff;padding:20px;display:grid;gap:10px}.gbox .gb{justify-self:start}
 /* Site pages. Loaded after stories/_template/story.css, which holds the shared look. */
 body:has(#hero) #bar{padding-inline:max(16px,calc(50vw - 560px))}
 .wide{padding-inline:max(16px,calc(50vw - 560px))}
@@ -182,7 +185,7 @@ article details{border:3px solid var(--ink);background:#fff;padding:4px 18px 14p
 
 <section class="band wide dots stack">
 <h2>More cases</h2>
-<p class="cap">Some already have a manga episode. The others open as a case file until theirs is drawn.</p>
+<p class="cap">Every episode ends with its case file, sources included.</p>
 <div class="shelf">
 <a class="vol" href="episodes/INC-0002.html"><div class="art"><svg viewBox="0 0 600 560" aria-hidden="true"><rect width="600" height="560" fill="#0d0c0f"/><rect width="600" height="560" fill="url(#t2)" opacity=".35"/>
 <defs><g id="arm"><path d="M300 280V40M300 110L250 66M300 110L350 66M300 170L240 118M300 170L360 118" fill="none" stroke-linecap="round"/></g></defs>
@@ -191,7 +194,7 @@ article details{border:3px solid var(--ink);background:#fff;padding:4px 18px 14p
 <g transform="rotate(-24 420 430)" stroke="#0d0c0f" stroke-width="9"><path d="M330 408H560V438H536V470H510V438H484V462H458V438H330Z" fill="#ff4050"/><circle cx="290" cy="423" r="62" fill="#ff4050"/><circle cx="290" cy="423" r="26" fill="#0d0c0f"/></g>
 <path d="M256 470a62 62 0 0 0 66 34" fill="none" stroke="url(#t1)" stroke-width="16"/></svg>
 </div><div><small>Snowflake, 2024</small><h3>Old keys</h3><p>Passwords stolen years earlier still open the door.</p><u>Read episode 2</u></div></a>
-<a class="vol" href="cards/INC-0004.html"><div class="art"><svg viewBox="0 0 600 560" aria-hidden="true"><rect width="600" height="560" fill="#ff4050"/>
+<a class="vol" href="episodes/INC-0004.html"><div class="art"><svg viewBox="0 0 600 560" aria-hidden="true"><rect width="600" height="560" fill="#ff4050"/>
 <g fill="#0d0c0f" opacity=".16"><path d="M300 290L0 0H70ZM300 290L170 0H250ZM300 290L350 0H430ZM300 290L530 0H600ZM300 290L600 120V200ZM300 290L0 120V200Z"/></g>
 <path d="M0 456H600V560H0Z" fill="#0d0c0f"/><path d="M0 456H600" stroke="#fff" stroke-width="8"/><g fill="none" stroke="#fff" stroke-width="7"><circle cx="70" cy="508" r="24"/><circle cx="185" cy="508" r="24"/><circle cx="300" cy="508" r="24"/><circle cx="415" cy="508" r="24"/><circle cx="530" cy="508" r="24"/></g>
 <g stroke="#0d0c0f" stroke-width="8"><path d="M-30 350H78V452H-30ZM522 350H630V452H522Z" fill="#fff"/><path d="M10 350V390H34V350M560 350V390H584V350" fill="url(#t1)"/></g>
@@ -200,8 +203,8 @@ article details{border:3px solid var(--ink);background:#fff;padding:4px 18px 14p
 <path d="M128 214L158 258L188 214L218 254L248 214L278 252L308 214L338 252L368 214L398 254L428 214L452 252L472 214Z" fill="#fff" stroke="#0d0c0f" stroke-width="5"/>
 <path d="M128 330L158 306L190 336L222 304L254 336L286 304L318 336L350 304L382 336L414 304L446 336L472 308V452H128Z" fill="#fff" stroke="#0d0c0f" stroke-width="9" stroke-linejoin="round"/>
 <path d="M400 330L414 312L446 342L468 322V448H400Z" fill="url(#t1)"/><path d="M270 352H330V404L315 392L300 404L285 392L270 404Z" fill="#ff4050" stroke="#0d0c0f" stroke-width="6"/></svg>
-</div><div><small>Axios, 2026</small><h3>The rigged package</h3><p>Two malicious versions ship from the maintainer’s real account.</p><u>Read the case file</u></div></a>
-<a class="vol" href="cards/INC-0005.html"><div class="art"><svg viewBox="0 0 600 560" aria-hidden="true"><rect width="600" height="560" fill="#fff"/><path d="M0 0H600V430H0Z" fill="url(#t1)" opacity=".5"/><path d="M0 440H600V560H0Z" fill="#0d0c0f"/>
+</div><div><small>Axios, 2026</small><h3>The rigged package</h3><p>Two malicious versions ship from the maintainer’s real account.</p><u>Read episode 3</u></div></a>
+<a class="vol" href="episodes/INC-0005.html"><div class="art"><svg viewBox="0 0 600 560" aria-hidden="true"><rect width="600" height="560" fill="#fff"/><path d="M0 0H600V430H0Z" fill="url(#t1)" opacity=".5"/><path d="M0 440H600V560H0Z" fill="#0d0c0f"/>
 <g stroke="#0d0c0f" stroke-width="8" fill="#fff"><path d="M34 120H224V470H34Z"/><path d="M34 236H224M34 352H224"/><path d="M34 236H224L254 268V340H20V268Z"/><path d="M100 170H158V190H100ZM106 292H164V312H106ZM100 402H158V422H100Z" fill="#0d0c0f"/></g>
 <g stroke="#0d0c0f" stroke-width="6" fill="#fff"><path d="M60 226L74 170L128 184L116 236ZM246 150L304 128L326 186L268 208ZM236 46L292 58L280 116L224 104ZM120 30L174 22L184 80L130 88Z"/><path d="M262 160l30-11M268 176l36-13M244 66l32 7M240 82l34 7M136 44l30-5M140 60l30-5" fill="none"/></g>
 <path d="M322 500C312 380 316 190 432 172C552 184 566 360 560 500L526 470L498 506L464 472L432 508L398 472L360 506Z" fill="#fff" stroke="#0d0c0f" stroke-width="10" stroke-linejoin="round"/>
@@ -209,8 +212,8 @@ article details{border:3px solid var(--ink);background:#fff;padding:4px 18px 14p
 <path d="M368 270Q392 250 412 276L404 304Q380 312 368 270ZM496 270Q472 250 452 276L460 304Q484 312 496 270Z" fill="#0d0c0f"/><circle cx="394" cy="284" r="8" fill="#ff4050"/><circle cx="470" cy="284" r="8" fill="#ff4050"/><path d="M398 344Q432 392 466 344Q432 360 398 344Z" fill="#0d0c0f"/>
 <path d="M330 330Q276 316 288 252" fill="none" stroke="#0d0c0f" stroke-width="34" stroke-linecap="round"/><path d="M330 330Q276 316 288 252" fill="none" stroke="#fff" stroke-width="18" stroke-linecap="round"/>
 <g transform="rotate(8 452 70)"><rect x="350" y="28" width="210" height="84" rx="14" fill="#ff4050" stroke="#0d0c0f" stroke-width="8"/><circle cx="390" cy="70" r="14" fill="#fff"/><path d="M420 58H534M420 82H500" stroke="#0d0c0f" stroke-width="9" stroke-linecap="round"/></g></svg>
-</div><div><small>DGFiP, 2026</small><h3>The ghost session</h3><p>The password is reset. One session stays open, the theft goes on.</p><u>Read the case file</u></div></a>
-<a class="vol" href="cards/INC-0006.html"><div class="art"><svg viewBox="0 0 600 560" aria-hidden="true"><rect width="600" height="560" fill="#0d0c0f"/><rect width="600" height="560" fill="url(#t2)" opacity=".3"/>
+</div><div><small>DGFiP, 2026</small><h3>The ghost session</h3><p>The password is reset. One session stays open, the theft goes on.</p><u>Read episode 4</u></div></a>
+<a class="vol" href="episodes/INC-0006.html"><div class="art"><svg viewBox="0 0 600 560" aria-hidden="true"><rect width="600" height="560" fill="#0d0c0f"/><rect width="600" height="560" fill="url(#t2)" opacity=".3"/>
 <path d="M400 60H560V430H400Z" fill="#fff"/><path d="M400 430H560L470 560H130Z" fill="#fff" opacity=".92"/><path d="M400 60L330 96V470L400 430Z" fill="#ff4050" stroke="#fff" stroke-width="6"/><circle cx="346" cy="280" r="9" fill="#fff"/>
 <path d="M0 470H330L280 560H0Z" fill="#fff"/><path d="M0 470H330L280 560H0Z" fill="url(#t1)"/><path d="M-10 440H340V476H-10Z" fill="#fff" stroke="#0d0c0f" stroke-width="7"/>
 <path d="M30 440L44 372H112L126 440Z" fill="#ff4050" stroke="#fff" stroke-width="6"/><path d="M44 372Q78 316 112 372" fill="none" stroke="#fff" stroke-width="6"/>
@@ -218,7 +221,7 @@ article details{border:3px solid var(--ink);background:#fff;padding:4px 18px 14p
 <rect x="152" y="238" width="204" height="166" rx="44" fill="#fff"/><path d="M254 130V92" fill="none"/><path d="M254 130V92" stroke="#fff" stroke-width="7"/><circle cx="254" cy="80" r="17" fill="#ff4050"/><rect x="134" y="122" width="240" height="140" rx="52" fill="#fff"/></g>
 <rect x="164" y="150" width="190" height="82" rx="34" fill="#0d0c0f"/><circle cx="222" cy="190" r="17" fill="#ff4050"/><circle cx="304" cy="190" r="17" fill="#ff4050"/><circle cx="228" cy="184" r="5" fill="#fff"/><circle cx="310" cy="184" r="5" fill="#fff"/>
 <path d="M312 248Q350 256 350 300V360Q346 398 312 400Z" fill="url(#t1)"/><path d="M196 304H284M196 330H284M196 356H256" stroke="#0d0c0f" stroke-width="9" stroke-linecap="round"/></svg>
-</div><div><small>WorkOS, 2026</small><h3>The AI that left the sandbox</h3><p>An AI agent leaves its test ground and pulls records in bulk.</p><u>Read the case file</u></div></a>
+</div><div><small>WorkOS, 2026</small><h3>The AI that left the sandbox</h3><p>An AI agent leaves its test ground and pulls records in bulk.</p><u>Read episode 5</u></div></a>
 </div>
 </section>
 

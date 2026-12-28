@@ -75,6 +75,9 @@ details.k{justify-self:start;max-width:560px;font-size:15px}
 #file .cap{max-width:none;display:grid;gap:10px}
 @media(max-width:600px){#file thead{display:none}#file tr{display:block;border:3px solid var(--ink);margin-bottom:10px;padding:10px}#file td{display:block;border:0;padding:2px 0}}
 .m{display:none}@media(max-width:600px){.m{display:inline}}
+/* Interactive scenes: buttons and result box */
+.gb{border:3px solid var(--ink);background:#fff;color:var(--ink);padding:8px 16px}.gb.red{background:var(--red)}.gb.ink{background:var(--ink);color:#fff}.gb:disabled{cursor:default;opacity:.55}.gb.ink:disabled{opacity:1}
+.gbox{border:5px solid var(--ink);background:#fff;padding:20px;display:grid;gap:10px}.gbox .gb{justify-self:start}
 /* Site pages. Loaded after stories/_template/story.css, which holds the shared look. */
 body:has(#hero) #bar{padding-inline:max(16px,calc(50vw - 560px))}
 .wide{padding-inline:max(16px,calc(50vw - 560px))}
@@ -150,7 +153,7 @@ article details{border:3px solid var(--ink);background:#fff;padding:4px 18px 14p
 <main id="card">
 <section class="band night"><div class="top"><div class="stack" style="justify-items:start"><h1>Axios (2026) — Two malicious releases on npm</h1>
 <p>Easy · 5 min · In review</p>
-</div><div class="art"><svg viewBox="0 0 600 560" aria-hidden="true"><rect width="600" height="560" fill="#ff4050"/>
+<a class="go" href="../episodes/INC-0004.html">Read the manga episode</a></div><div class="art"><svg viewBox="0 0 600 560" aria-hidden="true"><rect width="600" height="560" fill="#ff4050"/>
 <g fill="#0d0c0f" opacity=".16"><path d="M300 290L0 0H70ZM300 290L170 0H250ZM300 290L350 0H430ZM300 290L530 0H600ZM300 290L600 120V200ZM300 290L0 120V200Z"/></g>
 <path d="M0 456H600V560H0Z" fill="#0d0c0f"/><path d="M0 456H600" stroke="#fff" stroke-width="8"/><g fill="none" stroke="#fff" stroke-width="7"><circle cx="70" cy="508" r="24"/><circle cx="185" cy="508" r="24"/><circle cx="300" cy="508" r="24"/><circle cx="415" cy="508" r="24"/><circle cx="530" cy="508" r="24"/></g>
 <g stroke="#0d0c0f" stroke-width="8"><path d="M-30 350H78V452H-30ZM522 350H630V452H522Z" fill="#fff"/><path d="M10 350V390H34V350M560 350V390H584V350" fill="url(#t1)"/></g>

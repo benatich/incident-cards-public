@@ -75,6 +75,9 @@ details.k{justify-self:start;max-width:560px;font-size:15px}
 #file .cap{max-width:none;display:grid;gap:10px}
 @media(max-width:600px){#file thead{display:none}#file tr{display:block;border:3px solid var(--ink);margin-bottom:10px;padding:10px}#file td{display:block;border:0;padding:2px 0}}
 .m{display:none}@media(max-width:600px){.m{display:inline}}
+/* Interactive scenes: buttons and result box */
+.gb{border:3px solid var(--ink);background:#fff;color:var(--ink);padding:8px 16px}.gb.red{background:var(--red)}.gb.ink{background:var(--ink);color:#fff}.gb:disabled{cursor:default;opacity:.55}.gb.ink:disabled{opacity:1}
+.gbox{border:5px solid var(--ink);background:#fff;padding:20px;display:grid;gap:10px}.gbox .gb{justify-self:start}
 /* Site pages. Loaded after stories/_template/story.css, which holds the shared look. */
 body:has(#hero) #bar{padding-inline:max(16px,calc(50vw - 560px))}
 .wide{padding-inline:max(16px,calc(50vw - 560px))}
@@ -150,7 +153,7 @@ article details{border:3px solid var(--ink);background:#fff;padding:4px 18px 14p
 <main id="card">
 <section class="band night"><div class="top"><div class="stack" style="justify-items:start"><h1>DGFiP (2026) — Taxpayer records stolen from E-Contact</h1>
 <p>Intermediate · 5 min · In review</p>
-</div><div class="art"><svg viewBox="0 0 600 560" aria-hidden="true"><rect width="600" height="560" fill="#fff"/><path d="M0 0H600V430H0Z" fill="url(#t1)" opacity=".5"/><path d="M0 440H600V560H0Z" fill="#0d0c0f"/>
+<a class="go" href="../episodes/INC-0005.html">Read the manga episode</a></div><div class="art"><svg viewBox="0 0 600 560" aria-hidden="true"><rect width="600" height="560" fill="#fff"/><path d="M0 0H600V430H0Z" fill="url(#t1)" opacity=".5"/><path d="M0 440H600V560H0Z" fill="#0d0c0f"/>
 <g stroke="#0d0c0f" stroke-width="8" fill="#fff"><path d="M34 120H224V470H34Z"/><path d="M34 236H224M34 352H224"/><path d="M34 236H224L254 268V340H20V268Z"/><path d="M100 170H158V190H100ZM106 292H164V312H106ZM100 402H158V422H100Z" fill="#0d0c0f"/></g>
 <g stroke="#0d0c0f" stroke-width="6" fill="#fff"><path d="M60 226L74 170L128 184L116 236ZM246 150L304 128L326 186L268 208ZM236 46L292 58L280 116L224 104ZM120 30L174 22L184 80L130 88Z"/><path d="M262 160l30-11M268 176l36-13M244 66l32 7M240 82l34 7M136 44l30-5M140 60l30-5" fill="none"/></g>
 <path d="M322 500C312 380 316 190 432 172C552 184 566 360 560 500L526 470L498 506L464 472L432 508L398 472L360 506Z" fill="#fff" stroke="#0d0c0f" stroke-width="10" stroke-linejoin="round"/>

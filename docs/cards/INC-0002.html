@@ -75,6 +75,9 @@ details.k{justify-self:start;max-width:560px;font-size:15px}
 #file .cap{max-width:none;display:grid;gap:10px}
 @media(max-width:600px){#file thead{display:none}#file tr{display:block;border:3px solid var(--ink);margin-bottom:10px;padding:10px}#file td{display:block;border:0;padding:2px 0}}
 .m{display:none}@media(max-width:600px){.m{display:inline}}
+/* Interactive scenes: buttons and result box */
+.gb{border:3px solid var(--ink);background:#fff;color:var(--ink);padding:8px 16px}.gb.red{background:var(--red)}.gb.ink{background:var(--ink);color:#fff}.gb:disabled{cursor:default;opacity:.55}.gb.ink:disabled{opacity:1}
+.gbox{border:5px solid var(--ink);background:#fff;padding:20px;display:grid;gap:10px}.gbox .gb{justify-self:start}
 /* Site pages. Loaded after stories/_template/story.css, which holds the shared look. */
 body:has(#hero) #bar{padding-inline:max(16px,calc(50vw - 560px))}
 .wide{padding-inline:max(16px,calc(50vw - 560px))}

@@ -4,7 +4,13 @@
 
 ## [Read on the website](https://benatich.github.io/incident-cards-public/)
 
-Nothing to download. Two manga episodes are ready: *Approve?*, about the 2022 Uber incident, and *Old keys*, about the 2024 Snowflake customer data thefts. The other cases open as case files.
+Nothing to download. Each case is a manga episode with a small game, a quiz and a sourced case file:
+
+1. [Approve?](https://benatich.github.io/incident-cards-public/episodes/INC-0001.html) Uber, 2022
+2. [Old keys](https://benatich.github.io/incident-cards-public/episodes/INC-0002.html) Snowflake customers, 2024
+3. [The rigged package](https://benatich.github.io/incident-cards-public/episodes/INC-0004.html) Axios, 2026
+4. [The ghost session](https://benatich.github.io/incident-cards-public/episodes/INC-0005.html) DGFiP, 2026
+5. [The AI that left the sandbox](https://benatich.github.io/incident-cards-public/episodes/INC-0006.html) WorkOS, 2026
 
 Start with any card below. Each case covers what happened, the techniques that fit the documented activity, and what defenders can learn. The detection sections distinguish observed signals from proposed monitoring.
 
