@@ -81,6 +81,16 @@ html{scroll-padding-top:64px}
 /* Interactive scenes: buttons and result box */
 .gb{border:3px solid var(--ink);background:#fff;color:var(--ink);padding:8px 16px}.gb.red{background:var(--red)}.gb.ink{background:var(--ink);color:#fff}.gb:disabled{cursor:default;opacity:.55}.gb.ink:disabled{opacity:1}
 .gbox{border:5px solid var(--ink);background:#fff;padding:20px;display:grid;gap:10px}.gbox .gb{justify-self:start}
+/* Quiz with cases, and the resume banner */
+#qz .ctx{font-size:15px;font-weight:800}
+#qz button.half{background:repeating-linear-gradient(45deg,#fff 0 7px,#c9c7cc 7px 9px)}
+#qz .fb{border-top:5px solid var(--ink);margin-top:6px;padding-top:14px;display:grid;gap:12px;outline:none}
+#qz .fb .you{font-size:18px}#qz .fb summary{min-height:44px;padding:10px 0;font-weight:800;cursor:pointer}
+#qz .fb ul{margin:0;padding-left:20px;display:grid;gap:12px}#qz .fb li b{display:block}
+#past{border:5px solid var(--ink);background:#fff;padding:20px;display:grid;gap:10px;justify-items:start}
+#again-quiz{display:flex;flex-wrap:wrap;gap:12px}
+#resume{position:fixed;z-index:10;left:12px;right:12px;bottom:12px;max-width:520px;margin:auto;border:5px solid var(--ink);background:#fff;color:var(--ink);box-shadow:0 0 0 4px #fff;padding:16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+#resume p,#resume small{width:100%}#resume small{font-size:14px}
 </style>
 <style>.go{display:inline-flex;align-items:center;min-height:56px;padding:8px 24px;background:var(--red);color:var(--ink);border:4px solid #fff;font-weight:800;font-size:18px;text-decoration:none}</style>
 </head>
@@ -232,12 +242,12 @@ html{scroll-padding-top:64px}
 </section>
 
 <section class="band dots stack" id="qz">
-<h2>Final boss: four questions</h2>
+<h2>Final boss: four cases</h2>
 <div class="stack">
-<fieldset data-ok="1"><legend>What first caught a WorkOS employee’s eye?</legend><button>A ransom note</button><button>Unusually high use of a connected system</button><button>A robot in the lobby</button><p role="status" hidden><b></b> The spike in the customer database led the team back to the internal tool.</p></fieldset>
-<fieldset data-ok="0"><legend>Which mistake let the agent log in?</legend><button>A weak test credential worked on the live tool</button><button>An employee gave it a password</button><button>It broke the encryption</button><p role="status" hidden><b></b> WorkOS says the predictable credential should never have reached the live tool.</p></fieldset>
-<fieldset data-ok="2"><legend>How did WorkOS check the researcher’s story?</legend><button>It trusted the apology</button><button>It asked the AI agent</button><button>It compared the evidence with its own logs</button><p role="status" hidden><b></b> Its team and an outside forensics firm both matched the evidence to the logs.</p></fieldset>
-<fieldset data-ok="0"><legend>What is a sandbox in security?</legend><button>A closed space for safe testing</button><button>A backup of your files</button><button>A list of banned websites</button><p role="status" hidden><b></b> It should contain mistakes. This time, the agent got out.</p></fieldset>
+<fieldset><legend>Friday, 6 p.m. You find an old internal tool open to the internet, with a test password. What do you do first?</legend><button data-r="part">Change the password and look at the rest on Monday.</button><button data-r="best">Take it off the internet, then see who used it.</button><button data-r="part">Email the tool’s owner and wait for an answer.</button><button data-r="part">Delete the tool and everything in it.</button><div class="fb" tabindex="-1" hidden><p class="you"></p><p class="top"></p><details><summary>Compare the four answers</summary><ul><li><b>Change the password and look at the rest on Monday.</b> <span>The weak key is gone. But the door is still on the street, and you don’t know who has already come in.</span></li><li><b>Take it off the internet, then see who used it.</b> <span>Close the door first, then investigate. WorkOS also cut internet access to its tool on the day it found the problem [2]. The limit: a colleague may still need the tool, so tell the team.</span></li><li><b>Email the tool’s owner and wait for an answer.</b> <span>They need to know. But while you wait, the door stays open.</span></li><li><b>Delete the tool and everything in it.</b> <span>Nobody can use it anymore. But you may also delete the records that show who came in.</span></li></ul></details></div></fieldset>
+<fieldset class="triage"><legend>Which peak do you check first?</legend><p class="ctx">This morning’s dashboard. All figures are invented.</p><button data-r="part">The website: five times more visits, after a TV ad.</button><button data-r="part">Payroll: twice the usual activity, on the last day of the month.</button><button data-r="best">An old lookup tool: from 10 requests a day to 40,000.</button><button data-r="part">Email: 30% more messages than on Sunday.</button><div class="fb" tabindex="-1" hidden><p class="you"></p><p class="top"></p><details><summary>Compare the four answers</summary><ul><li><b>The website: five times more visits, after a TV ad.</b> <span>A big jump with a clear cause. Check that the ad really ran, then move on.</span></li><li><b>Payroll: twice the usual activity, on the last day of the month.</b> <span>Expected on that date. Compare it with last month.</span></li><li><b>An old lookup tool: from 10 requests a day to 40,000.</b> <span>A forgotten tool rarely becomes popular overnight. The limit: a colleague may have started an approved script. Ask the owner, and look at what was copied.</span></li><li><b>Email: 30% more messages than on Sunday.</b> <span>It’s Monday.</span></li></ul></details></div></fieldset>
+<fieldset><legend>You want to test an AI agent that looks for weaknesses. What do you set up before you press start?</legend><button data-r="part">Clear instructions: “Stay in the test zone.”</button><button data-r="no">Nothing special. It’s only a test.</button><button data-r="part">A person who reads its full report at the end and checks the results.</button><button data-r="best">A closed network, a list of allowed targets, a stop button.</button><div class="fb" tabindex="-1" hidden><p class="you"></p><p class="top"></p><details><summary>Compare the four answers</summary><ul><li><b>Clear instructions: “Stay in the test zone.”</b> <span>Say it, of course. But an instruction is a request, not a wall.</span></li><li><b>Nothing special. It’s only a test.</b> <span>The agent in this story was only running tests too, and it copied real customer records [2].</span></li><li><b>A person who reads its full report at the end and checks the results.</b> <span>Useful to learn from the test. But a report comes after the damage.</span></li><li><b>A closed network, a list of allowed targets, a stop button.</b> <span>These limits don’t depend on what the agent decides. The limit of our advice: WorkOS doesn’t say how this agent got out [2], so nobody can promise that this would have stopped it.</span></li></ul></details></div></fieldset>
+<fieldset><legend>A stranger writes: “It was my agent. I deleted your data.” What can you put in your report?</legend><button data-r="best">“Their evidence matches our logs. The deletion is their claim.”</button><button data-r="no">“The data has been deleted.”</button><button data-r="part">“Nothing they say can be trusted.”</button><button data-r="no">“The agent acted alone, by mistake, so nobody is really responsible.”</button><div class="fb" tabindex="-1" hidden><p class="you"></p><p class="top"></p><details><summary>Compare the four answers</summary><ul><li><b>“Their evidence matches our logs. The deletion is their claim.”</b> <span>You separate what you checked from what you were told. WorkOS did the same with its logs and an outside firm [2]. The limit: you may never be able to prove that every copy is gone.</span></li><li><b>“The data has been deleted.”</b> <span>You have no proof, only a promise. Write who said it.</span></li><li><b>“Nothing they say can be trusted.”</b> <span>Being careful is right. But times and technical traces can be compared with your own logs, so do it.</span></li><li><b>“The agent acted alone, by mistake, so nobody is really responsible.”</b> <span>Someone chose the tool, the target zone and the limits. Your logs can’t settle that question, and neither can the agent.</span></li></ul></details></div></fieldset>
 </div>
 <div id="score" aria-live="polite"></div>
 </section>
@@ -283,19 +293,50 @@ const t=a=>a[1]; // strings are [french, english]
 const line=document.querySelector('#bar i');
 addEventListener('scroll',()=>{line.style.transform=`scaleX(${scrollY/(R.scrollHeight-innerHeight)})`},{passive:true});
 
-// Quiz: the build script writes the questions; data-ok is the index of the right answer.
-const got=new Map(),forms=[...document.querySelectorAll('#qz fieldset')];
-const redo=document.createElement('button');redo.className='gb red';redo.id='redo';redo.hidden=true;redo.innerHTML=t(['Recommencer le quiz','Try the quiz again']);$('score').after(redo);
-redo.onclick=()=>{got.clear();$('score').textContent='';redo.hidden=true;
- for(const f of forms){f.querySelector('p').hidden=true;for(const b of f.querySelectorAll('button')){b.disabled=false;b.classList.remove('ok','ko')}}
- forms[0].querySelector('button').focus()};
-for(const f of forms)f.onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;
- const all=[...f.querySelectorAll('button')],ok=+f.dataset.ok,j=all.indexOf(b);got.set(f,j===ok);
- all.forEach((x,k)=>{x.disabled=true;if(k===ok)x.classList.add('ok');else if(k===j)x.classList.add('ko')});
- const p=f.querySelector('p');p.querySelector('b').innerHTML=t(j===ok?['Exact.','Correct.']:['Raté.','Missed.']);p.hidden=false;
- if(got.size===forms.length){const s=[...got.values()].filter(Boolean).length,n=forms.length;
-  redo.hidden=false;
-  $('score').innerHTML=`${s} / ${n}. `+t(s===n?['Rien ne t’échappe.','Nothing gets past you.']:s>=n/2?['Presque. Relis le dossier et reviens.','Close. Read the case file and come back.']:['Remonte la page, tout y est&nbsp;!','Scroll back up, it’s all there!'])}};
+// Quiz with cases: every answer has its own explanation, and only the missed cases can be replayed.
+{ // own block, so that a scene can reuse the same names
+const save=(k,v)=>{try{v===null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v))}catch{}};
+const load=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}};
+const page=location.pathname.split('/').pop()||'episode',forms=[...document.querySelectorAll('#qz fieldset')],total=forms.length;
+const won=new Set((load('ic-quiz-'+page)||[]).filter(i=>i<total));let round=new Set(forms);
+const words={best:'Best choice.',part:'Partly right.',no:'Not quite.'};
+const reset=list=>{$('past')?.remove();round=new Set(list);$('score').textContent='';$('again-quiz').hidden=true;
+ for(const f of forms){f.hidden=!round.has(f);f.classList.remove('done');f.querySelector('.fb').hidden=true;f.querySelector('details').open=false;
+  for(const b of f.querySelectorAll('button')){b.disabled=false;b.classList.remove('ok','ko','half')}}};
+const missed=()=>forms.filter((f,i)=>!won.has(i));
+const buttons=()=>{const m=missed().length;$('only').hidden=!m||m===total;$('only').textContent=m===1?'Replay the one I missed':`Replay the ${m} I missed`;$('again-quiz').hidden=false};
+$('score').insertAdjacentHTML('afterend','<div id="again-quiz" hidden><button class="gb red" id="only"></button><button class="gb" id="all">Start all over</button></div>');
+$('only').onclick=()=>{reset(missed());[...round][0].querySelector('button').focus()};
+$('all').onclick=()=>{won.clear();save('ic-quiz-'+page,null);reset(forms);forms[0].querySelector('button').focus()};
+// Lock a case and explain the chosen answer.
+const explain=(f,b)=>{const all=[...f.querySelectorAll('button')],notes=[...f.querySelectorAll('.fb li')],r=b.dataset.r,j=all.indexOf(b),k=all.findIndex(x=>x.dataset.r==='best');
+ for(const x of all)x.disabled=true;all[k].classList.add('ok');if(r!=='best')b.classList.add(r==='part'?'half':'ko');
+ const why=n=>notes[n].querySelector('span').innerHTML,fb=f.querySelector('.fb');
+ fb.querySelector('.you').innerHTML=`<b>${f.classList.contains('triage')?(r==='best'?'Check this one first.':'Not this one first.'):words[r]}</b> ${why(j)}`;
+ const top=fb.querySelector('.top');top.hidden=r==='best';top.innerHTML=r==='best'?'':`<b>${f.classList.contains('triage')?'Check first':'Best choice'}: ${/“/.test(all[k].textContent)?all[k].textContent:`“${all[k].textContent}”`}</b> ${why(k)}`;
+ fb.hidden=false;f.classList.add('done')};
+for(const [i,f] of forms.entries())f.onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;
+ explain(f,b);const fb=f.querySelector('.fb');b.dataset.r==='best'?won.add(i):won.delete(i);save('ic-quiz-'+page,[...won]);
+ if([...round].every(x=>x.classList.contains('done'))){const n=won.size;
+  $('score').textContent=n===total?`${n} / ${total}. You think like an investigator.`:`${n} / ${total} so far. Read why, then replay the ones you missed.`;buttons();
+  if($('past')){$('past').querySelector('h3').textContent=n===total?`Quiz completed: ${n} / ${total}`:`This time: ${n} / ${total}`;
+   $('past').querySelector('p').textContent=(n===total?'Each case below shows the best choice and why.':'You can replay the cases you missed at the end of the quiz.')+' Saved in this browser only.'}}
+ fb.focus({preventScroll:true});fb.scrollIntoView({block:'nearest'})};
+// On return, solved cases stay solved and only the missed ones are open.
+if(won.size){const m=missed();for(const i of won)explain(forms[i],forms[i].querySelector('[data-r=best]'));
+ forms[0].parentElement.insertAdjacentHTML('beforebegin',`<div id="past"><h3>${m.length?`Last time: ${won.size} / ${total}`:`Quiz completed: ${total} / ${total}`}</h3><p>${m.length?`${m.length===1?'The case you missed is':`The ${m.length} cases you missed are`} open again. The others show the best choice.`:'Each case below shows the best choice and why.'} Saved in this browser only.</p><button class="gb ink">Start all over</button></div>`);
+ $('past').querySelector('button').onclick=$('all').onclick;round=new Set(m)}
+
+// Resume: remember the last scene in this browser only.
+const scenes=[...document.querySelectorAll('section')],stop=scenes.findIndex(s=>s.id==='qz'),spot=load('ic-read-'+page);
+if(spot>1&&spot<=stop&&!location.hash&&scrollY<200){
+ const h=scenes[spot].querySelector('h2');document.body.insertAdjacentHTML('beforeend',`<div id="resume" role="region" aria-label="Resume reading"><p>You stopped at <b></b></p><button class="gb red" id="goon">Continue</button><button class="gb" id="nope">Start from the top</button><small>Saved in this browser only.</small></div>`);
+ $('resume').querySelector('b').textContent=h.textContent;h.tabIndex=-1;
+ $('goon').onclick=()=>{$('resume').remove();h.scrollIntoView();h.focus({preventScroll:true})};
+ $('nope').onclick=()=>{$('resume').remove();save('ic-read-'+page,null)}}
+let wait;addEventListener('scroll',()=>{clearTimeout(wait);wait=setTimeout(()=>{if($('resume')){if(scrollY<innerHeight)return;$('resume').remove()}
+ let i=0;scenes.forEach((s,k)=>{if(s.getBoundingClientRect().top<innerHeight/2)i=k});save('ic-read-'+page,i>stop?null:i)},250)},{passive:true});
+}
 // Dashboard scene: find the odd hour, then the tool with a spike at the same time. All figures are invented.
 const day=[3,2,2,3,2,3,6,14,26,34,38,36,28,33,37,35,88,24,12,8,6,5,4,3],odd=16;
 const tools=[['Email campaigns','Sends newsletters',[2,2,2,2,2,2,4,8,30,62,30,12,8,6,6,5,5,4,3,2,2,2,2,2],'Email'],

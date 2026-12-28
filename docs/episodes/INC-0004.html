@@ -81,6 +81,16 @@ html{scroll-padding-top:64px}
 /* Interactive scenes: buttons and result box */
 .gb{border:3px solid var(--ink);background:#fff;color:var(--ink);padding:8px 16px}.gb.red{background:var(--red)}.gb.ink{background:var(--ink);color:#fff}.gb:disabled{cursor:default;opacity:.55}.gb.ink:disabled{opacity:1}
 .gbox{border:5px solid var(--ink);background:#fff;padding:20px;display:grid;gap:10px}.gbox .gb{justify-self:start}
+/* Quiz with cases, and the resume banner */
+#qz .ctx{font-size:15px;font-weight:800}
+#qz button.half{background:repeating-linear-gradient(45deg,#fff 0 7px,#c9c7cc 7px 9px)}
+#qz .fb{border-top:5px solid var(--ink);margin-top:6px;padding-top:14px;display:grid;gap:12px;outline:none}
+#qz .fb .you{font-size:18px}#qz .fb summary{min-height:44px;padding:10px 0;font-weight:800;cursor:pointer}
+#qz .fb ul{margin:0;padding-left:20px;display:grid;gap:12px}#qz .fb li b{display:block}
+#past{border:5px solid var(--ink);background:#fff;padding:20px;display:grid;gap:10px;justify-items:start}
+#again-quiz{display:flex;flex-wrap:wrap;gap:12px}
+#resume{position:fixed;z-index:10;left:12px;right:12px;bottom:12px;max-width:520px;margin:auto;border:5px solid var(--ink);background:#fff;color:var(--ink);box-shadow:0 0 0 4px #fff;padding:16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+#resume p,#resume small{width:100%}#resume small{font-size:14px}
 </style>
 <style>.go{display:inline-flex;align-items:center;min-height:56px;padding:8px 24px;background:var(--red);color:var(--ink);border:4px solid #fff;font-weight:800;font-size:18px;text-decoration:none}</style>
 </head>
@@ -223,12 +233,12 @@ html{scroll-padding-top:64px}
 </section>
 
 <section class="band dots stack" id="qz">
-<h2>Final boss: four questions</h2>
+<h2>Final boss: four cases</h2>
 <div class="stack">
-<fieldset data-ok="0"><legend>How did the bad versions reach npm?</legend><button>Through the maintainer’s stolen account</button><button>Through a bug in Axios’s code</button><button>Through a fake copy of npm</button><p role="status" hidden><b></b> The releases came from the real account, which is why they looked legitimate.</p></fieldset>
-<fieldset data-ok="2"><legend>Why did the first warnings vanish?</legend><button>GitHub was down</button><button>People deleted them by mistake</button><button>The attacker deleted them</button><p role="status" hidden><b></b> The stolen account had enough rights to erase the reports.</p></fieldset>
-<fieldset data-ok="1"><legend>What does a lockfile tell you?</legend><button>Your saved passwords</button><button>The exact versions your app uses</button><button>Who wrote each package</button><p role="status" hidden><b></b> It’s the first place the maintainer tells users to look.</p></fieldset>
-<fieldset data-ok="2"><legend>Why can waiting seven days before installing a new release help?</legend><button>Old packages are always safe</button><button>It makes the download faster</button><button>A trap may be found before then</button><p role="status" hidden><b></b> This one was removed after about three hours. Waiting lowers the risk, it doesn’t remove it.</p></fieldset>
+<fieldset><legend>You installed Axios 1.14.1 on your laptop during those three hours. You have just deleted the package. What next?</legend><button data-r="no">Install the clean version and go back to work.</button><button data-r="part">Change all your passwords, on the same laptop.</button><button data-r="best">Restore the laptop to a safe state, then replace the keys.</button><button data-r="part">Run a full antivirus scan and carry on if it finds nothing.</button><div class="fb" tabindex="-1" hidden><p class="you"></p><p class="top"></p><details><summary>Compare the four answers</summary><ul><li><b>Install the clean version and go back to work.</b> <span>The package is clean, but the laptop may not be. The trap was built to install malware that gives someone else control [1][2].</span></li><li><b>Change all your passwords, on the same laptop.</b> <span>Right idea, wrong place. If the malware is still there, it can read the new passwords as you type them.</span></li><li><b>Restore the laptop to a safe state, then replace the keys.</b> <span>This follows CISA’s advice: a known safe environment, then new credentials [2]. The limit: you also need to check what the old keys opened while they were exposed.</span></li><li><b>Run a full antivirus scan and carry on if it finds nothing.</b> <span>A scan can give you a clue. But “nothing found” isn’t proof that nothing is there.</span></li></ul></details></div></fieldset>
+<fieldset class="triage"><legend>Which record do you check first?</legend><p class="ctx">Install records for March 31, UTC. They are invented; the version numbers are real.</p><button data-r="best">01:10, axios 1.14.1 installed on the server that publishes the app.</button><button data-r="part">02:30, axios 1.14.0 installed on Kai’s laptop.</button><button data-r="part">09:00, axios 1.14.1 requested on a test machine, with the answer “not found”.</button><button data-r="part">01:20, the Axios project page opened in a browser.</button><div class="fb" tabindex="-1" hidden><p class="you"></p><p class="top"></p><details><summary>Compare the four answers</summary><ul><li><b>01:10, axios 1.14.1 installed on the server that publishes the app.</b> <span>A bad version, during the bad hours, on a machine that holds important keys. The limit: this proves the installation, not what the malware did next. Look for strange connections.</span></li><li><b>02:30, axios 1.14.0 installed on Kai’s laptop.</b> <span>The time is worrying, but this version was approved by the project.</span></li><li><b>09:00, axios 1.14.1 requested on a test machine, with the answer “not found”.</b> <span>The bad version was already gone, so nothing was installed this time. Still, find out which project keeps asking for it.</span></li><li><b>01:20, the Axios project page opened in a browser.</b> <span>Reading about a package doesn’t install it.</span></li></ul></details></div></fieldset>
+<fieldset><legend>A package you use has a new version. The project says nothing about it, and your app works fine. What do you do?</legend><button data-r="no">Update now. It comes from the maintainer’s real account.</button><button data-r="best">Stay on your locked version and check with the project.</button><button data-r="part">Update now. New versions fix security problems.</button><button data-r="no">Never update this package again.</button><div class="fb" tabindex="-1" hidden><p class="you"></p><p class="top"></p><details><summary>Compare the four answers</summary><ul><li><b>Update now. It comes from the maintainer’s real account.</b> <span>So did the two trapped versions of Axios [1]. A real account can be stolen.</span></li><li><b>Stay on your locked version and check with the project.</b> <span>You compare what the store delivers with what the project approved. CISA also suggests waiting seven days before taking a new release [2]. The limit: for a confirmed security fix, waiting is a risk too.</span></li><li><b>Update now. New versions fix security problems.</b> <span>Often true, and some updates are urgent. But here, nothing tells you that this one is, and the project’s silence is odd.</span></li><li><b>Never update this package again.</b> <span>You avoid this trap and keep every old flaw. Sooner or later, one of them will be used.</span></li></ul></details></div></fieldset>
+<fieldset><legend>A friend asks: “So, how many people were infected?” What do you answer?</legend><button data-r="no">“Millions. Everybody uses Axios.”</button><button data-r="no">“Almost nobody. It lasted three hours.”</button><button data-r="part">“Nobody anymore. The versions were removed.”</button><button data-r="best">“The maintainer’s report doesn’t say.”</button><div class="fb" tabindex="-1" hidden><p class="you"></p><p class="top"></p><details><summary>Compare the four answers</summary><ul><li><b>“Millions. Everybody uses Axios.”</b> <span>Many users doesn’t mean many victims. Only installs of two versions, during about three hours, are concerned.</span></li><li><b>“Almost nobody. It lasted three hours.”</b> <span>It sounds reassuring, but it’s a guess. Automatic systems can install packages at any hour.</span></li><li><b>“Nobody anymore. The versions were removed.”</b> <span>Removing them stops new installs. It doesn’t clean the machines that already had them.</span></li><li><b>“The maintainer’s report doesn’t say.”</b> <span>The report gives the times, not a number of victims [1]. The limit: another source may have an estimate. If you find one, say where it comes from.</span></li></ul></details></div></fieldset>
 </div>
 <div id="score" aria-live="polite"></div>
 </section>
@@ -274,19 +284,50 @@ const t=a=>a[1]; // strings are [french, english]
 const line=document.querySelector('#bar i');
 addEventListener('scroll',()=>{line.style.transform=`scaleX(${scrollY/(R.scrollHeight-innerHeight)})`},{passive:true});
 
-// Quiz: the build script writes the questions; data-ok is the index of the right answer.
-const got=new Map(),forms=[...document.querySelectorAll('#qz fieldset')];
-const redo=document.createElement('button');redo.className='gb red';redo.id='redo';redo.hidden=true;redo.innerHTML=t(['Recommencer le quiz','Try the quiz again']);$('score').after(redo);
-redo.onclick=()=>{got.clear();$('score').textContent='';redo.hidden=true;
- for(const f of forms){f.querySelector('p').hidden=true;for(const b of f.querySelectorAll('button')){b.disabled=false;b.classList.remove('ok','ko')}}
- forms[0].querySelector('button').focus()};
-for(const f of forms)f.onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;
- const all=[...f.querySelectorAll('button')],ok=+f.dataset.ok,j=all.indexOf(b);got.set(f,j===ok);
- all.forEach((x,k)=>{x.disabled=true;if(k===ok)x.classList.add('ok');else if(k===j)x.classList.add('ko')});
- const p=f.querySelector('p');p.querySelector('b').innerHTML=t(j===ok?['Exact.','Correct.']:['Raté.','Missed.']);p.hidden=false;
- if(got.size===forms.length){const s=[...got.values()].filter(Boolean).length,n=forms.length;
-  redo.hidden=false;
-  $('score').innerHTML=`${s} / ${n}. `+t(s===n?['Rien ne t’échappe.','Nothing gets past you.']:s>=n/2?['Presque. Relis le dossier et reviens.','Close. Read the case file and come back.']:['Remonte la page, tout y est&nbsp;!','Scroll back up, it’s all there!'])}};
+// Quiz with cases: every answer has its own explanation, and only the missed cases can be replayed.
+{ // own block, so that a scene can reuse the same names
+const save=(k,v)=>{try{v===null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v))}catch{}};
+const load=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}};
+const page=location.pathname.split('/').pop()||'episode',forms=[...document.querySelectorAll('#qz fieldset')],total=forms.length;
+const won=new Set((load('ic-quiz-'+page)||[]).filter(i=>i<total));let round=new Set(forms);
+const words={best:'Best choice.',part:'Partly right.',no:'Not quite.'};
+const reset=list=>{$('past')?.remove();round=new Set(list);$('score').textContent='';$('again-quiz').hidden=true;
+ for(const f of forms){f.hidden=!round.has(f);f.classList.remove('done');f.querySelector('.fb').hidden=true;f.querySelector('details').open=false;
+  for(const b of f.querySelectorAll('button')){b.disabled=false;b.classList.remove('ok','ko','half')}}};
+const missed=()=>forms.filter((f,i)=>!won.has(i));
+const buttons=()=>{const m=missed().length;$('only').hidden=!m||m===total;$('only').textContent=m===1?'Replay the one I missed':`Replay the ${m} I missed`;$('again-quiz').hidden=false};
+$('score').insertAdjacentHTML('afterend','<div id="again-quiz" hidden><button class="gb red" id="only"></button><button class="gb" id="all">Start all over</button></div>');
+$('only').onclick=()=>{reset(missed());[...round][0].querySelector('button').focus()};
+$('all').onclick=()=>{won.clear();save('ic-quiz-'+page,null);reset(forms);forms[0].querySelector('button').focus()};
+// Lock a case and explain the chosen answer.
+const explain=(f,b)=>{const all=[...f.querySelectorAll('button')],notes=[...f.querySelectorAll('.fb li')],r=b.dataset.r,j=all.indexOf(b),k=all.findIndex(x=>x.dataset.r==='best');
+ for(const x of all)x.disabled=true;all[k].classList.add('ok');if(r!=='best')b.classList.add(r==='part'?'half':'ko');
+ const why=n=>notes[n].querySelector('span').innerHTML,fb=f.querySelector('.fb');
+ fb.querySelector('.you').innerHTML=`<b>${f.classList.contains('triage')?(r==='best'?'Check this one first.':'Not this one first.'):words[r]}</b> ${why(j)}`;
+ const top=fb.querySelector('.top');top.hidden=r==='best';top.innerHTML=r==='best'?'':`<b>${f.classList.contains('triage')?'Check first':'Best choice'}: ${/“/.test(all[k].textContent)?all[k].textContent:`“${all[k].textContent}”`}</b> ${why(k)}`;
+ fb.hidden=false;f.classList.add('done')};
+for(const [i,f] of forms.entries())f.onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;
+ explain(f,b);const fb=f.querySelector('.fb');b.dataset.r==='best'?won.add(i):won.delete(i);save('ic-quiz-'+page,[...won]);
+ if([...round].every(x=>x.classList.contains('done'))){const n=won.size;
+  $('score').textContent=n===total?`${n} / ${total}. You think like an investigator.`:`${n} / ${total} so far. Read why, then replay the ones you missed.`;buttons();
+  if($('past')){$('past').querySelector('h3').textContent=n===total?`Quiz completed: ${n} / ${total}`:`This time: ${n} / ${total}`;
+   $('past').querySelector('p').textContent=(n===total?'Each case below shows the best choice and why.':'You can replay the cases you missed at the end of the quiz.')+' Saved in this browser only.'}}
+ fb.focus({preventScroll:true});fb.scrollIntoView({block:'nearest'})};
+// On return, solved cases stay solved and only the missed ones are open.
+if(won.size){const m=missed();for(const i of won)explain(forms[i],forms[i].querySelector('[data-r=best]'));
+ forms[0].parentElement.insertAdjacentHTML('beforebegin',`<div id="past"><h3>${m.length?`Last time: ${won.size} / ${total}`:`Quiz completed: ${total} / ${total}`}</h3><p>${m.length?`${m.length===1?'The case you missed is':`The ${m.length} cases you missed are`} open again. The others show the best choice.`:'Each case below shows the best choice and why.'} Saved in this browser only.</p><button class="gb ink">Start all over</button></div>`);
+ $('past').querySelector('button').onclick=$('all').onclick;round=new Set(m)}
+
+// Resume: remember the last scene in this browser only.
+const scenes=[...document.querySelectorAll('section')],stop=scenes.findIndex(s=>s.id==='qz'),spot=load('ic-read-'+page);
+if(spot>1&&spot<=stop&&!location.hash&&scrollY<200){
+ const h=scenes[spot].querySelector('h2');document.body.insertAdjacentHTML('beforeend',`<div id="resume" role="region" aria-label="Resume reading"><p>You stopped at <b></b></p><button class="gb red" id="goon">Continue</button><button class="gb" id="nope">Start from the top</button><small>Saved in this browser only.</small></div>`);
+ $('resume').querySelector('b').textContent=h.textContent;h.tabIndex=-1;
+ $('goon').onclick=()=>{$('resume').remove();h.scrollIntoView();h.focus({preventScroll:true})};
+ $('nope').onclick=()=>{$('resume').remove();save('ic-read-'+page,null)}}
+let wait;addEventListener('scroll',()=>{clearTimeout(wait);wait=setTimeout(()=>{if($('resume')){if(scrollY<innerHeight)return;$('resume').remove()}
+ let i=0;scenes.forEach((s,k)=>{if(s.getBoundingClientRect().top<innerHeight/2)i=k});save('ic-read-'+page,i>stop?null:i)},250)},{passive:true});
+}
 // Parcel scene: compare each delivered version with the approved list.
 const parcels=[['1.14.0',true],['1.14.1',false],['0.30.4',false],['0.30.3',true]];
 let pick=[],opened=false;

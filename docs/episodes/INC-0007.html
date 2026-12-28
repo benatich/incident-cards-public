@@ -81,6 +81,16 @@ html{scroll-padding-top:64px}
 /* Interactive scenes: buttons and result box */
 .gb{border:3px solid var(--ink);background:#fff;color:var(--ink);padding:8px 16px}.gb.red{background:var(--red)}.gb.ink{background:var(--ink);color:#fff}.gb:disabled{cursor:default;opacity:.55}.gb.ink:disabled{opacity:1}
 .gbox{border:5px solid var(--ink);background:#fff;padding:20px;display:grid;gap:10px}.gbox .gb{justify-self:start}
+/* Quiz with cases, and the resume banner */
+#qz .ctx{font-size:15px;font-weight:800}
+#qz button.half{background:repeating-linear-gradient(45deg,#fff 0 7px,#c9c7cc 7px 9px)}
+#qz .fb{border-top:5px solid var(--ink);margin-top:6px;padding-top:14px;display:grid;gap:12px;outline:none}
+#qz .fb .you{font-size:18px}#qz .fb summary{min-height:44px;padding:10px 0;font-weight:800;cursor:pointer}
+#qz .fb ul{margin:0;padding-left:20px;display:grid;gap:12px}#qz .fb li b{display:block}
+#past{border:5px solid var(--ink);background:#fff;padding:20px;display:grid;gap:10px;justify-items:start}
+#again-quiz{display:flex;flex-wrap:wrap;gap:12px}
+#resume{position:fixed;z-index:10;left:12px;right:12px;bottom:12px;max-width:520px;margin:auto;border:5px solid var(--ink);background:#fff;color:var(--ink);box-shadow:0 0 0 4px #fff;padding:16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+#resume p,#resume small{width:100%}#resume small{font-size:14px}
 </style>
 <style>.go{display:inline-flex;align-items:center;min-height:56px;padding:8px 24px;background:var(--red);color:var(--ink);border:4px solid #fff;font-weight:800;font-size:18px;text-decoration:none}</style>
 </head>
@@ -219,12 +229,12 @@ html{scroll-padding-top:64px}
 </section>
 
 <section class="band dots stack" id="qz">
-<h2>Final boss: four questions</h2>
+<h2>Final boss: four cases</h2>
 <div class="stack">
-<fieldset data-ok="0"><legend>Why was the logbook dangerous?</legend><button>It contained keys and secrets</button><button>It was too heavy</button><button>It was written by hand</button><p role="status" hidden><b></b> Some of the downloaded data held keys and customers’ secrets.</p></fieldset>
-<fieldset data-ok="1"><legend>Who raised the alarm on November 2?</legend><button>A robot</button><button>A customer</button><button>The attacker</button><p role="status" hidden><b></b> Kernel’s timeline starts its response with a customer escalation at 19:28 UTC.</p></fieldset>
-<fieldset data-ok="2"><legend>The leaked key was cancelled. How did the attacker come back?</legend><button>By guessing a new key</button><button>Through a hidden camera</button><button>With a different stolen login</button><p role="status" hidden><b></b> A compromised login for the hosting company opened the servers.</p></fieldset>
-<fieldset data-ok="0"><legend>What does a cryptomining thief steal?</legend><button>Your computing power</button><button>Your gold</button><button>Your office chairs</button><p role="status" hidden><b></b> The program uses your machines to earn digital currency for someone else.</p></fieldset>
+<fieldset><legend>You have just cancelled a leaked key. Which question do you ask next?</legend><button data-r="part">“Who leaked it?”</button><button data-r="best">“What could it reach, and were there other keys there?”</button><button data-r="no">“Is the new key longer?”</button><button data-r="part">“When can we tell our customers that the incident is over?”</button><div class="fb" tabindex="-1" hidden><p class="you"></p><p class="top"></p><details><summary>Compare the four answers</summary><ul><li><b>“Who leaked it?”</b> <span>You’ll need the answer to avoid the next leak. But it won’t tell you where the attacker is now.</span></li><li><b>“What could it reach, and were there other keys there?”</b> <span>Here, the leaked key led to logs that contained other keys and secrets [1]. The limit: you can only follow the paths that left a trace.</span></li><li><b>“Is the new key longer?”</b> <span>The old key wasn’t guessed, it leaked. A longer one leaks just as easily.</span></li><li><b>“When can we tell our customers that the incident is over?”</b> <span>Customers deserve news. Tell them what you know and what you are still checking, rather than promising the end.</span></li></ul></details></div></fieldset>
+<fieldset class="triage"><legend>Which machine do you check first?</legend><p class="ctx">This morning’s dashboard. All figures are invented.</p><button data-r="part">Video server: graphics chip at 95% while it converts films for a customer.</button><button data-r="part">Backup server: disk busy from 1 to 3 a.m., like every night.</button><button data-r="best">Test server: graphics chip at 98% since 4 a.m., nothing planned.</button><button data-r="part">Web server: memory full for two minutes at lunchtime.</button><div class="fb" tabindex="-1" hidden><p class="you"></p><p class="top"></p><details><summary>Compare the four answers</summary><ul><li><b>Video server: graphics chip at 95% while it converts films for a customer.</b> <span>Hard work, but that’s its job. Check that the task was planned.</span></li><li><b>Backup server: disk busy from 1 to 3 a.m., like every night.</b> <span>A regular routine. A change in that routine would be more interesting.</span></li><li><b>Test server: graphics chip at 98% since 4 a.m., nothing planned.</b> <span>A lot of effort, for nobody. That is what cryptomining can look like. The limit: a forgotten test can do the same, so find out which program is running.</span></li><li><b>Web server: memory full for two minutes at lunchtime.</b> <span>Probably a short rush. Keep an eye on it if it happens again.</span></li></ul></details></div></fieldset>
+<fieldset><legend>A customer’s login fails. What do you write in the logbook?</legend><button data-r="best">The time, the account number, the reason, and “key hidden”.</button><button data-r="no">Everything, including the key they typed.</button><button data-r="part">The time, the reason, and the first half of the key, to recognize it.</button><button data-r="no">Nothing. That way, nothing can leak.</button><div class="fb" tabindex="-1" hidden><p class="you"></p><p class="top"></p><details><summary>Compare the four answers</summary><ul><li><b>The time, the account number, the reason, and “key hidden”.</b> <span>Enough to understand, nothing to steal. The limit: account numbers are sensitive too, so the logbook still needs protection.</span></li><li><b>Everything, including the key they typed.</b> <span>Whoever reads the logbook can now open the customer’s door. That is how a diary becomes a treasure map.</span></li><li><b>The time, the reason, and the first half of the key, to recognize it.</b> <span>Better than the whole key. But half a key still helps a thief, and an account number would do the job.</span></li><li><b>Nothing. That way, nothing can leak.</b> <span>No secret, but no story either. When something goes wrong, nobody will be able to find out what happened.</span></li></ul></details></div></fieldset>
+<fieldset><legend>The logs held secrets. Later, the attacker used a stolen hosting login. Can you write that the login came from the logs?</legend><button data-r="no">“Yes. The logs contained secrets, so it’s obvious.”</button><button data-r="part">“Yes, if I add ‘probably’.”</button><button data-r="no">“No. It must have come from somewhere else.”</button><button data-r="best">“No. It’s possible, but Kernel doesn’t say.”</button><div class="fb" tabindex="-1" hidden><p class="you"></p><p class="top"></p><details><summary>Compare the four answers</summary><ul><li><b>“Yes. The logs contained secrets, so it’s obvious.”</b> <span>It’s possible, but “it fits” is not proof.</span></li><li><b>“Yes, if I add ‘probably’.”</b> <span>More careful, but “probably” still needs a reason. Kernel’s notice doesn’t give one.</span></li><li><b>“No. It must have come from somewhere else.”</b> <span>That’s a guess too, in the other direction.</span></li><li><b>“No. It’s possible, but Kernel doesn’t say.”</b> <span>Kernel links both intrusions to the same attacker, without explaining where the hosting login came from [1]. Writing “we don’t know” is part of the job.</span></li></ul></details></div></fieldset>
 </div>
 <div id="score" aria-live="polite"></div>
 </section>
@@ -270,19 +280,50 @@ const t=a=>a[1]; // strings are [french, english]
 const line=document.querySelector('#bar i');
 addEventListener('scroll',()=>{line.style.transform=`scaleX(${scrollY/(R.scrollHeight-innerHeight)})`},{passive:true});
 
-// Quiz: the build script writes the questions; data-ok is the index of the right answer.
-const got=new Map(),forms=[...document.querySelectorAll('#qz fieldset')];
-const redo=document.createElement('button');redo.className='gb red';redo.id='redo';redo.hidden=true;redo.innerHTML=t(['Recommencer le quiz','Try the quiz again']);$('score').after(redo);
-redo.onclick=()=>{got.clear();$('score').textContent='';redo.hidden=true;
- for(const f of forms){f.querySelector('p').hidden=true;for(const b of f.querySelectorAll('button')){b.disabled=false;b.classList.remove('ok','ko')}}
- forms[0].querySelector('button').focus()};
-for(const f of forms)f.onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;
- const all=[...f.querySelectorAll('button')],ok=+f.dataset.ok,j=all.indexOf(b);got.set(f,j===ok);
- all.forEach((x,k)=>{x.disabled=true;if(k===ok)x.classList.add('ok');else if(k===j)x.classList.add('ko')});
- const p=f.querySelector('p');p.querySelector('b').innerHTML=t(j===ok?['Exact.','Correct.']:['Raté.','Missed.']);p.hidden=false;
- if(got.size===forms.length){const s=[...got.values()].filter(Boolean).length,n=forms.length;
-  redo.hidden=false;
-  $('score').innerHTML=`${s} / ${n}. `+t(s===n?['Rien ne t’échappe.','Nothing gets past you.']:s>=n/2?['Presque. Relis le dossier et reviens.','Close. Read the case file and come back.']:['Remonte la page, tout y est&nbsp;!','Scroll back up, it’s all there!'])}};
+// Quiz with cases: every answer has its own explanation, and only the missed cases can be replayed.
+{ // own block, so that a scene can reuse the same names
+const save=(k,v)=>{try{v===null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v))}catch{}};
+const load=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}};
+const page=location.pathname.split('/').pop()||'episode',forms=[...document.querySelectorAll('#qz fieldset')],total=forms.length;
+const won=new Set((load('ic-quiz-'+page)||[]).filter(i=>i<total));let round=new Set(forms);
+const words={best:'Best choice.',part:'Partly right.',no:'Not quite.'};
+const reset=list=>{$('past')?.remove();round=new Set(list);$('score').textContent='';$('again-quiz').hidden=true;
+ for(const f of forms){f.hidden=!round.has(f);f.classList.remove('done');f.querySelector('.fb').hidden=true;f.querySelector('details').open=false;
+  for(const b of f.querySelectorAll('button')){b.disabled=false;b.classList.remove('ok','ko','half')}}};
+const missed=()=>forms.filter((f,i)=>!won.has(i));
+const buttons=()=>{const m=missed().length;$('only').hidden=!m||m===total;$('only').textContent=m===1?'Replay the one I missed':`Replay the ${m} I missed`;$('again-quiz').hidden=false};
+$('score').insertAdjacentHTML('afterend','<div id="again-quiz" hidden><button class="gb red" id="only"></button><button class="gb" id="all">Start all over</button></div>');
+$('only').onclick=()=>{reset(missed());[...round][0].querySelector('button').focus()};
+$('all').onclick=()=>{won.clear();save('ic-quiz-'+page,null);reset(forms);forms[0].querySelector('button').focus()};
+// Lock a case and explain the chosen answer.
+const explain=(f,b)=>{const all=[...f.querySelectorAll('button')],notes=[...f.querySelectorAll('.fb li')],r=b.dataset.r,j=all.indexOf(b),k=all.findIndex(x=>x.dataset.r==='best');
+ for(const x of all)x.disabled=true;all[k].classList.add('ok');if(r!=='best')b.classList.add(r==='part'?'half':'ko');
+ const why=n=>notes[n].querySelector('span').innerHTML,fb=f.querySelector('.fb');
+ fb.querySelector('.you').innerHTML=`<b>${f.classList.contains('triage')?(r==='best'?'Check this one first.':'Not this one first.'):words[r]}</b> ${why(j)}`;
+ const top=fb.querySelector('.top');top.hidden=r==='best';top.innerHTML=r==='best'?'':`<b>${f.classList.contains('triage')?'Check first':'Best choice'}: ${/“/.test(all[k].textContent)?all[k].textContent:`“${all[k].textContent}”`}</b> ${why(k)}`;
+ fb.hidden=false;f.classList.add('done')};
+for(const [i,f] of forms.entries())f.onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;
+ explain(f,b);const fb=f.querySelector('.fb');b.dataset.r==='best'?won.add(i):won.delete(i);save('ic-quiz-'+page,[...won]);
+ if([...round].every(x=>x.classList.contains('done'))){const n=won.size;
+  $('score').textContent=n===total?`${n} / ${total}. You think like an investigator.`:`${n} / ${total} so far. Read why, then replay the ones you missed.`;buttons();
+  if($('past')){$('past').querySelector('h3').textContent=n===total?`Quiz completed: ${n} / ${total}`:`This time: ${n} / ${total}`;
+   $('past').querySelector('p').textContent=(n===total?'Each case below shows the best choice and why.':'You can replay the cases you missed at the end of the quiz.')+' Saved in this browser only.'}}
+ fb.focus({preventScroll:true});fb.scrollIntoView({block:'nearest'})};
+// On return, solved cases stay solved and only the missed ones are open.
+if(won.size){const m=missed();for(const i of won)explain(forms[i],forms[i].querySelector('[data-r=best]'));
+ forms[0].parentElement.insertAdjacentHTML('beforebegin',`<div id="past"><h3>${m.length?`Last time: ${won.size} / ${total}`:`Quiz completed: ${total} / ${total}`}</h3><p>${m.length?`${m.length===1?'The case you missed is':`The ${m.length} cases you missed are`} open again. The others show the best choice.`:'Each case below shows the best choice and why.'} Saved in this browser only.</p><button class="gb ink">Start all over</button></div>`);
+ $('past').querySelector('button').onclick=$('all').onclick;round=new Set(m)}
+
+// Resume: remember the last scene in this browser only.
+const scenes=[...document.querySelectorAll('section')],stop=scenes.findIndex(s=>s.id==='qz'),spot=load('ic-read-'+page);
+if(spot>1&&spot<=stop&&!location.hash&&scrollY<200){
+ const h=scenes[spot].querySelector('h2');document.body.insertAdjacentHTML('beforeend',`<div id="resume" role="region" aria-label="Resume reading"><p>You stopped at <b></b></p><button class="gb red" id="goon">Continue</button><button class="gb" id="nope">Start from the top</button><small>Saved in this browser only.</small></div>`);
+ $('resume').querySelector('b').textContent=h.textContent;h.tabIndex=-1;
+ $('goon').onclick=()=>{$('resume').remove();h.scrollIntoView();h.focus({preventScroll:true})};
+ $('nope').onclick=()=>{$('resume').remove();save('ic-read-'+page,null)}}
+let wait;addEventListener('scroll',()=>{clearTimeout(wait);wait=setTimeout(()=>{if($('resume')){if(scrollY<innerHeight)return;$('resume').remove()}
+ let i=0;scenes.forEach((s,k)=>{if(s.getBoundingClientRect().top<innerHeight/2)i=k});save('ic-read-'+page,i>stop?null:i)},250)},{passive:true});
+}
 // Logbook scene: black out the lines that hold a secret, keep the others readable.
 const lines=[['09:12','Visitor 4821 opened the home page'],['09:13','Login OK, key = BLUE-FOX-42',1],['09:14','Picture loaded in 0.3 seconds'],['09:15','Shop connected, password = pancake77',1],['09:16','Error: page not found'],['09:17','Email sent, access code = 88-RED-OWL',1],['09:18','Visitor 4821 closed the window']];
 let hid=new Set(),end=false;
