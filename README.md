@@ -14,6 +14,8 @@ Nothing to download. Each case is a manga episode with a small game, a quiz and 
 6. [The mole in the machine](https://benatich.github.io/incident-cards-public/episodes/INC-0007.html) Kernel, 2026
 7. [The parrot that knew too much](https://benatich.github.io/incident-cards-public/episodes/INC-0003.html) EchoLeak, 2025 (a demonstration, no known victim)
 
+Then try the challenge, an invented story that links episodes 3, 4 and 6: [The raccoon comes back](https://benatich.github.io/incident-cards-public/challenges/three-doors.html).
+
 Start with any card below. Each case covers what happened, the techniques that fit the documented activity, and what defenders can learn. The detection sections distinguish observed signals from proposed monitoring.
 
 ## Browse the cards
