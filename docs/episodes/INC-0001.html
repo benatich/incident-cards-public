@@ -374,6 +374,7 @@ const line=document.querySelector('#bar i');
 addEventListener('scroll',()=>{line.style.transform=`scaleX(${scrollY/(R.scrollHeight-innerHeight)})`},{passive:true});
 
 // Quiz with cases: every answer has its own explanation, and only the missed cases can be replayed.
+{ // own block, so that a scene can reuse the same names
 const save=(k,v)=>{try{v===null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v))}catch{}};
 const load=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}};
 const page=location.pathname.split('/').pop()||'episode',forms=[...document.querySelectorAll('#qz fieldset')],total=forms.length;
@@ -413,6 +414,7 @@ if(spot>1&&spot<=stop&&!location.hash&&scrollY<200){
  $('nope').onclick=()=>{$('resume').remove();save('ic-read-'+page,null)}}
 let wait;addEventListener('scroll',()=>{clearTimeout(wait);wait=setTimeout(()=>{if($('resume')){if(scrollY<innerHeight)return;$('resume').remove()}
  let i=0;scenes.forEach((s,k)=>{if(s.getBoundingClientRect().top<innerHeight/2)i=k});save('ic-read-'+page,i>stop?null:i)},250)},{passive:true});
+}
 // Phone scene: deny, approve or alert. Uses $ and t from story.js.
 const msgs=[['Quelqu’un veut se connecter à ton compte.','Someone wants to log in to your account.'],
 ['Encore une. Bizarre.','Another one. Weird.'],

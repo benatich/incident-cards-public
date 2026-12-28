@@ -81,6 +81,16 @@ html{scroll-padding-top:64px}
 /* Interactive scenes: buttons and result box */
 .gb{border:3px solid var(--ink);background:#fff;color:var(--ink);padding:8px 16px}.gb.red{background:var(--red)}.gb.ink{background:var(--ink);color:#fff}.gb:disabled{cursor:default;opacity:.55}.gb.ink:disabled{opacity:1}
 .gbox{border:5px solid var(--ink);background:#fff;padding:20px;display:grid;gap:10px}.gbox .gb{justify-self:start}
+/* Quiz with cases, and the resume banner */
+#qz .ctx{font-size:15px;font-weight:800}
+#qz button.half{background:repeating-linear-gradient(45deg,#fff 0 7px,#c9c7cc 7px 9px)}
+#qz .fb{border-top:5px solid var(--ink);margin-top:6px;padding-top:14px;display:grid;gap:12px;outline:none}
+#qz .fb .you{font-size:18px}#qz .fb summary{min-height:44px;padding:10px 0;font-weight:800;cursor:pointer}
+#qz .fb ul{margin:0;padding-left:20px;display:grid;gap:12px}#qz .fb li b{display:block}
+#past{border:5px solid var(--ink);background:#fff;padding:20px;display:grid;gap:10px;justify-items:start}
+#again-quiz{display:flex;flex-wrap:wrap;gap:12px}
+#resume{position:fixed;z-index:10;left:12px;right:12px;bottom:12px;max-width:520px;margin:auto;border:5px solid var(--ink);background:#fff;color:var(--ink);box-shadow:0 0 0 4px #fff;padding:16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+#resume p,#resume small{width:100%}#resume small{font-size:14px}
 </style>
 <style>.go{display:inline-flex;align-items:center;min-height:56px;padding:8px 24px;background:var(--red);color:var(--ink);border:4px solid #fff;font-weight:800;font-size:18px;text-decoration:none}</style>
 </head>
@@ -224,12 +234,12 @@ html{scroll-padding-top:64px}
 </section>
 
 <section class="band dots stack" id="qz">
-<h2>Final boss: four questions</h2>
+<h2>Final boss: four cases</h2>
 <div class="stack">
-<fieldset data-ok="1"><legend>The password was reset. Why did the copying continue?</legend><button>The new password was too short</button><button>A session was still open</button><button>The attacker guessed the new one</button><p role="status" hidden><b></b> The reset didn’t end the session already running on the other portal.</p></fieldset>
-<fieldset data-ok="0"><legend>Why did nobody see the side door?</legend><button>The security team didn’t monitor that portal</button><button>It was hidden by malware</button><button>It was closed for repairs</button><p role="status" hidden><b></b> The ADER portal wasn’t under the security team’s supervision at the time.</p></fieldset>
-<fieldset data-ok="2"><legend>How did the theft become known?</legend><button>An alarm caught the copying</button><button>A taxpayer complained</button><button>The attacker posted about it</button><p role="status" hidden><b></b> The copying itself raised no alert. The claim appeared on August 12.</p></fieldset>
-<fieldset data-ok="0"><legend>You reset a compromised account. What else should you do right away?</legend><button>End all its open sessions</button><button>Send it a birthday card</button><button>Wait for the next alert</button><p role="status" hidden><b></b> ANSSI recommends revoking active sessions on every app and portal.</p></fieldset>
+<fieldset><legend>You reset the password at 10:40. At noon, the same account is still copying files. What do you do first?</legend><button data-r="no">Reset the password again.</button><button data-r="part">Block the address the copying comes from.</button><button data-r="best">End every open session of this account, in every app.</button><button data-r="part">Shut the whole app down.</button><div class="fb" tabindex="-1" hidden><p class="you"></p><p class="top"></p><details><summary>Compare the four answers</summary><ul><li><b>Reset the password again.</b> <span>The new password isn’t the problem. A session that was already open can keep working after a reset, however many times you do it.</span></li><li><b>Block the address the copying comes from.</b> <span>It may slow the attacker down, and the real team did block an IP address in July [1, p. 19]. But an attacker can switch to another address, and the session stays valid.</span></li><li><b>End every open session of this account, in every app.</b> <span>This cancels the pass that the reset left working. In the real case, a session at the side door survived the reset and the copying went on until the next day [1, p. 18]. The limit: you need to know every app where the account is logged in.</span></li><li><b>Shut the whole app down.</b> <span>The copying stops at once, but so does the service, for everyone. It can be the right call if you can’t isolate the account. Try the account first.</span></li></ul></details></div></fieldset>
+<fieldset><legend>Which account do you look at first?</legend><p class="ctx">Yesterday’s activity in the taxpayer app. Names and numbers are invented.</p><button data-r="part">Lea: 180 files opened between 9 a.m. and 5 p.m.</button><button data-r="best">Marc: 3,600 files opened between 4 and 6 a.m.</button><button data-r="part">Nina: 3 searches for a celebrity’s name.</button><button data-r="part">Omar: a login from another city, then 25 files.</button><div class="fb" tabindex="-1" hidden><p class="you"></p><p class="top"></p><details><summary>Compare the four answers</summary><ul><li><b>Lea: 180 files opened between 9 a.m. and 5 p.m.</b> <span>A busy day, spread over working hours. Compare it with her usual days before you worry.</span></li><li><b>Marc: 3,600 files opened between 4 and 6 a.m.</b> <span>That is one file every two seconds, for two hours, at night. It looks like a program, not a person. The limit: it could be an approved task, so ask who runs it before you accuse Marc.</span></li><li><b>Nina: 3 searches for a celebrity’s name.</b> <span>Possibly curiosity, and that deserves its own conversation. But three searches are not a mass copy.</span></li><li><b>Omar: a login from another city, then 25 files.</b> <span>People travel and use remote access. Keep the clue, and see whether anything else is unusual on the same account.</span></li></ul></details></div></fieldset>
+<fieldset><legend>The alarm rang at the front door. The side door shows no alert at all. What can you conclude?</legend><button data-r="no">Nobody used the side door.</button><button data-r="no">The attacker only has access to the front door.</button><button data-r="part">The side door was used too.</button><button data-r="best">Nothing yet. First, find out if the side door is watched.</button><div class="fb" tabindex="-1" hidden><p class="you"></p><p class="top"></p><details><summary>Compare the four answers</summary><ul><li><b>Nobody used the side door.</b> <span>No alert only means something if somebody is watching. In the real case, the security team did not monitor the side portal at that time [1, p. 5].</span></li><li><b>The attacker only has access to the front door.</b> <span>That’s a guess. The same stolen login can open several portals, and here it did [1, p. 17].</span></li><li><b>The side door was used too.</b> <span>Good instinct, but for now it’s a suspicion. Look for traces in the app’s own records before you write it down as a fact.</span></li><li><b>Nothing yet. First, find out if the side door is watched.</b> <span>A quiet night and a missing camera look exactly the same on your screen. The limit: if nothing was recorded, you may never know for sure. Then you have to say so.</span></li></ul></details></div></fieldset>
+<fieldset><legend>You write the news story. Investigators count nearly 353,000 people and 252,000 professionals. The attacker claims 678,437 records. What do you publish?</legend><button data-r="best">The investigators’ two figures, then the attacker’s claim, each with its source.</button><button data-r="no">678,437 records. It’s the most precise number.</button><button data-r="part">“More than 600,000 people hacked.”</button><button data-r="no">Nothing. The numbers don’t match, so nobody knows.</button><div class="fb" tabindex="-1" hidden><p class="you"></p><p class="top"></p><details><summary>Compare the four answers</summary><ul><li><b>The investigators’ two figures, then the attacker’s claim, each with its source.</b> <span>Readers see who says what. The report gives both figures and doesn’t explain the gap [1, pp. 4, 19], so you say that too.</span></li><li><b>678,437 records. It’s the most precise number.</b> <span>Precise doesn’t mean proven. The figure comes from the attacker, who has a reason to boast.</span></li><li><b>“More than 600,000 people hacked.”</b> <span>The size is about right: the two figures add up to roughly 605,000. But it turns professionals into people, and it was their records that were copied, not their own accounts.</span></li><li><b>Nothing. The numbers don’t match, so nobody knows.</b> <span>Two numbers that differ are still information. Hiding them helps no one: publish both and explain the doubt.</span></li></ul></details></div></fieldset>
 </div>
 <div id="score" aria-live="polite"></div>
 </section>
@@ -274,19 +284,48 @@ const t=a=>a[1]; // strings are [french, english]
 const line=document.querySelector('#bar i');
 addEventListener('scroll',()=>{line.style.transform=`scaleX(${scrollY/(R.scrollHeight-innerHeight)})`},{passive:true});
 
-// Quiz: the build script writes the questions; data-ok is the index of the right answer.
-const got=new Map(),forms=[...document.querySelectorAll('#qz fieldset')];
-const redo=document.createElement('button');redo.className='gb red';redo.id='redo';redo.hidden=true;redo.innerHTML=t(['Recommencer le quiz','Try the quiz again']);$('score').after(redo);
-redo.onclick=()=>{got.clear();$('score').textContent='';redo.hidden=true;
- for(const f of forms){f.querySelector('p').hidden=true;for(const b of f.querySelectorAll('button')){b.disabled=false;b.classList.remove('ok','ko')}}
- forms[0].querySelector('button').focus()};
-for(const f of forms)f.onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;
- const all=[...f.querySelectorAll('button')],ok=+f.dataset.ok,j=all.indexOf(b);got.set(f,j===ok);
- all.forEach((x,k)=>{x.disabled=true;if(k===ok)x.classList.add('ok');else if(k===j)x.classList.add('ko')});
- const p=f.querySelector('p');p.querySelector('b').innerHTML=t(j===ok?['Exact.','Correct.']:['Raté.','Missed.']);p.hidden=false;
- if(got.size===forms.length){const s=[...got.values()].filter(Boolean).length,n=forms.length;
-  redo.hidden=false;
-  $('score').innerHTML=`${s} / ${n}. `+t(s===n?['Rien ne t’échappe.','Nothing gets past you.']:s>=n/2?['Presque. Relis le dossier et reviens.','Close. Read the case file and come back.']:['Remonte la page, tout y est&nbsp;!','Scroll back up, it’s all there!'])}};
+// Quiz with cases: every answer has its own explanation, and only the missed cases can be replayed.
+{ // own block, so that a scene can reuse the same names
+const save=(k,v)=>{try{v===null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v))}catch{}};
+const load=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}};
+const page=location.pathname.split('/').pop()||'episode',forms=[...document.querySelectorAll('#qz fieldset')],total=forms.length;
+const won=new Set((load('ic-quiz-'+page)||[]).filter(i=>i<total));let round=new Set(forms);
+const words={best:'Best choice.',part:'Partly right.',no:'Risky.'};
+const reset=list=>{$('past')?.remove();round=new Set(list);$('score').textContent='';$('again-quiz').hidden=true;
+ for(const f of forms){f.hidden=!round.has(f);f.classList.remove('done');f.querySelector('.fb').hidden=true;f.querySelector('details').open=false;
+  for(const b of f.querySelectorAll('button')){b.disabled=false;b.classList.remove('ok','ko','half')}}};
+const missed=()=>forms.filter((f,i)=>!won.has(i));
+const buttons=()=>{const m=missed().length;$('only').hidden=!m||m===total;$('only').textContent=m===1?'Replay the one I missed':`Replay the ${m} I missed`;$('again-quiz').hidden=false};
+$('score').insertAdjacentHTML('afterend','<div id="again-quiz" hidden><button class="gb red" id="only"></button><button class="gb" id="all">Start all over</button></div>');
+$('only').onclick=()=>{reset(missed());[...round][0].querySelector('button').focus()};
+$('all').onclick=()=>{won.clear();save('ic-quiz-'+page,null);reset(forms);forms[0].querySelector('button').focus()};
+// Lock a case and explain the chosen answer.
+const explain=(f,b)=>{const all=[...f.querySelectorAll('button')],notes=[...f.querySelectorAll('.fb li')],r=b.dataset.r,j=all.indexOf(b),k=all.findIndex(x=>x.dataset.r==='best');
+ for(const x of all)x.disabled=true;all[k].classList.add('ok');if(r!=='best')b.classList.add(r==='part'?'half':'ko');
+ const why=n=>notes[n].querySelector('span').innerHTML,fb=f.querySelector('.fb');
+ fb.querySelector('.you').innerHTML=`<b>${words[r]}</b> ${why(j)}`;
+ const top=fb.querySelector('.top');top.hidden=r==='best';top.innerHTML=r==='best'?'':`<b>Best choice: “${all[k].textContent}”</b> ${why(k)}`;
+ fb.hidden=false;f.classList.add('done')};
+for(const [i,f] of forms.entries())f.onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;
+ explain(f,b);const fb=f.querySelector('.fb');b.dataset.r==='best'?won.add(i):won.delete(i);save('ic-quiz-'+page,[...won]);
+ if([...round].every(x=>x.classList.contains('done'))){const n=won.size;
+  $('score').textContent=n===total?`${n} / ${total}. You think like an investigator.`:`${n} / ${total} so far. Read why, then replay the ones you missed.`;buttons()}
+ fb.focus({preventScroll:true});fb.scrollIntoView({block:'nearest'})};
+// On return, solved cases stay solved and only the missed ones are open.
+if(won.size){const m=missed();for(const i of won)explain(forms[i],forms[i].querySelector('[data-r=best]'));
+ forms[0].parentElement.insertAdjacentHTML('beforebegin',`<div id="past"><h3>${m.length?`Last time: ${won.size} / ${total}`:`Quiz completed: ${total} / ${total}`}</h3><p>${m.length?`${m.length===1?'The case you missed is':`The ${m.length} cases you missed are`} open again. The others show the best choice.`:'Each case below shows the best choice and why.'} Saved in this browser only.</p><button class="gb ink">Start all over</button></div>`);
+ $('past').querySelector('button').onclick=$('all').onclick;round=new Set(m)}
+
+// Resume: remember the last scene in this browser only.
+const scenes=[...document.querySelectorAll('section')],stop=scenes.findIndex(s=>s.id==='qz'),spot=load('ic-read-'+page);
+if(spot>1&&spot<=stop&&!location.hash&&scrollY<200){
+ const h=scenes[spot].querySelector('h2');document.body.insertAdjacentHTML('beforeend',`<div id="resume" role="region" aria-label="Resume reading"><p>You stopped at <b></b></p><button class="gb red" id="goon">Continue</button><button class="gb" id="nope">Start from the top</button><small>Saved in this browser only.</small></div>`);
+ $('resume').querySelector('b').textContent=h.textContent;h.tabIndex=-1;
+ $('goon').onclick=()=>{$('resume').remove();h.scrollIntoView();h.focus({preventScroll:true})};
+ $('nope').onclick=()=>{$('resume').remove();save('ic-read-'+page,null)}}
+let wait;addEventListener('scroll',()=>{clearTimeout(wait);wait=setTimeout(()=>{if($('resume')){if(scrollY<innerHeight)return;$('resume').remove()}
+ let i=0;scenes.forEach((s,k)=>{if(s.getBoundingClientRect().top<innerHeight/2)i=k});save('ic-read-'+page,i>stop?null:i)},250)},{passive:true});
+}
 // Ticket scene: the ghost stays until its session is ended, and can return with the old password.
 const acts=[['reset','Reset the password'],['doors','Check what this account does on the other portals'],['kill','End all of its open sessions'],['close','Close the ticket']];
 let done,over;
