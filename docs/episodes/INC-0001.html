@@ -49,6 +49,8 @@ details.k{justify-self:start;max-width:560px;font-size:15px}
 #cover .txt{padding:0 max(16px,calc(50vw - 380px));display:grid;gap:14px;position:relative;padding-top:22px}
 #cover h1{font-size:clamp(34px,10.4vw,88px);color:#fff}
 #cover p{max-width:560px;font-size:18px}
+.jump{display:flex;flex-wrap:wrap;gap:12px;margin-top:6px}.jump a{display:inline-flex;align-items:center;min-height:48px;padding:0 18px;border:3px solid #fff;font-weight:800;font-size:16px;text-decoration:none}.jump a:hover{background:#fff;color:var(--ink)}
+html{scroll-padding-top:64px}
 .nt{animation:bz 2.4s infinite}.nt.b{animation-delay:.5s}.nt.c{animation-delay:1.1s}
 @keyframes bz{0%,86%,100%{transform:none}88%,94%{transform:translateX(-5px)}91%,97%{transform:translateX(5px)}}
 /* Response steps and before/after table */
@@ -144,7 +146,8 @@ details.k{justify-self:start;max-width:560px;font-size:15px}
 </svg></div>
 <div class="txt"><h1>Approve?</h1>
 <p><b>Uber, September 2022.</b> A phone buzzes. Again. And again. One “yes” is all it takes.</p>
-<p>Episode 1, about 5 minutes. Easy level.</p></div>
+<p>Episode 1, about 5 minutes. Easy level.</p>
+<p class="jump"><a href="#file">Read the case file</a><a href="#qz">Jump to the quiz</a></p></div>
 </section>
 
 <section class="band paper stack">
@@ -183,9 +186,9 @@ details.k{justify-self:start;max-width:560px;font-size:15px}
   <path d="M346 186V172Q346 144 380 144T414 172V186" fill="none" stroke="#0d0c0f" stroke-width="11"/><rect x="330" y="184" width="100" height="72" rx="8" fill="#ff4050" stroke="#0d0c0f" stroke-width="6"/><circle cx="380" cy="214" r="9"/><path d="M380 214V238" stroke="#0d0c0f" stroke-width="8"/>
   <g transform="translate(0 62)"><path d="M130 420C150 330 230 312 300 306C300 230 330 196 380 194C430 196 460 230 460 306C530 312 610 330 630 420Z" fill="#0d0c0f"/><path d="M318 304C318 246 340 212 380 210C420 212 442 246 442 304Q380 330 318 304Z" fill="url(#t2)" opacity=".6"/></g>
 </svg></div>
-<div class="cap">The attacker types the right password… and gets stopped. <b>MFA</b> is missing, multifactor authentication: a second proof, here a request to approve on a phone.</div>
+<div class="cap">The password is correct, but the attacker still needs a second proof: the contractor’s approval, requested at each login. That is <b>MFA</b>, multifactor authentication. At first, it blocks the way in.</div>
 <div class="cap r">So they try again. And again. Each attempt sends a new request. It’s called <b>MFA fatigue</b>: wear down the person, not the machine.</div>
-<details class="k src"><summary>Sourced</summary><p>Uber confirms the repeated attempts and one approval request each time [1]. CISA explains the term “MFA fatigue” [2].</p></details>
+<details class="k src"><summary>Sourced</summary><p>Uber confirms the repeated attempts, one approval request each time, and that access was blocked at first [1]. CISA explains the term “MFA fatigue” [2].</p></details>
 </section>
 
 <style>
@@ -309,13 +312,18 @@ details.k{justify-self:start;max-width:560px;font-size:15px}
 
 <section class="band dots stack" id="file">
 <h2>The case file</h2>
-<p class="cap">No more drama. Here is the incident file, with MITRE ATT&amp;CK codes, the catalog professionals use to name attack techniques. The mapping is ours, hence the confidence rating.</p>
-<table><thead><tr><th>Attack step</th><th>ATT&amp;CK</th><th>Confidence</th></tr></thead><tbody>
-<tr><td><b>Password likely bought after an infection</b></td><td><a href="https://attack.mitre.org/techniques/T1589/001/">T1589.001</a></td><td><span class="m" lang="en">Confidence: </span>Medium</td></tr>
-<tr><td><b>Repeated MFA requests, then one accepted</b></td><td><a href="https://attack.mitre.org/techniques/T1621/">T1621</a></td><td><span class="m" lang="en">Confidence: </span>High</td></tr>
-<tr><td><b>Login with a valid account</b></td><td><a href="https://attack.mitre.org/techniques/T1078/">T1078</a></td><td><span class="m" lang="en">Confidence: </span>High</td></tr>
-<tr><td><b>Access to other accounts and elevated permissions, method not stated</b></td><td>No code assigned</td><td><span class="m" lang="en">Confidence: </span>Low</td></tr>
-<tr><td><b>Company-wide Slack message and image on internal sites</b></td><td><a href="https://attack.mitre.org/techniques/T1491/001/">T1491.001</a></td><td><span class="m" lang="en">Confidence: </span>Medium</td></tr>
+<p class="cap">No more drama. Here is the incident file, with MITRE ATT&amp;CK codes, the catalog professionals use to name attack techniques. The mapping is ours.</p>
+<div class="cap"><h3>What does “mapping confidence” mean?</h3>
+<p>It rates the match between the step and the code, not whether the fact is true.</p><ul>
+<li><b>High:</b> the documented action matches MITRE’s description.</li>
+<li><b>Medium:</b> it matches only in part, or the source leaves a detail open.</li>
+<li><b>—</b> no code assigned, so nothing to rate.</li></ul></div>
+<table><thead><tr><th>Attack step</th><th>ATT&amp;CK</th><th>Mapping confidence</th></tr></thead><tbody>
+<tr><td><b>Password likely bought after an infection</b></td><td><a href="https://attack.mitre.org/techniques/T1589/001/">T1589.001</a></td><td><span class="m" lang="en">Mapping confidence: </span>Medium</td></tr>
+<tr><td><b>Repeated MFA requests, then one accepted</b></td><td><a href="https://attack.mitre.org/techniques/T1621/">T1621</a></td><td><span class="m" lang="en">Mapping confidence: </span>High</td></tr>
+<tr><td><b>Login with a valid account</b></td><td><a href="https://attack.mitre.org/techniques/T1078/">T1078</a></td><td><span class="m" lang="en">Mapping confidence: </span>High</td></tr>
+<tr><td><b>Access to other accounts and elevated permissions, method not stated</b></td><td>No code assigned</td><td><span class="m" lang="en">Mapping confidence: </span>—</td></tr>
+<tr><td><b>Company-wide Slack message and image on internal sites</b></td><td><a href="https://attack.mitre.org/techniques/T1491/001/">T1491.001</a></td><td><span class="m" lang="en">Mapping confidence: </span>Medium</td></tr>
 </tbody></table>
 <div class="cap"><h3>How could you spot it?</h3><ul>
 <li><b>Burst, then yes.</b> Many MFA requests denied or ignored on one account, then one accepted. Look in the authentication logs.</li>

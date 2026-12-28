@@ -18,14 +18,14 @@ In its September 19 update, Uber said it had not seen access to production syste
 Note: secondary sources also report that the attacker contacted the contractor directly by messaging, which Uber's update does not mention. This card therefore leaves it out of the steps table.
 
 ## Attack steps
-> The ATT&CK codes show how this card classifies the actions described in the sources. “N/A” means no code was assigned to that step.
+> The ATT&CK codes show how this card classifies the actions described in the sources. “N/A” means no code was assigned to that step. Mapping confidence rates the match between the step and the code, not whether the fact is true. High: the documented action matches MITRE's description of the technique. Medium: it matches only in part, or the source leaves a detail open. A dash means there is no code to rate.
 
 | # | Observed step | Source | ATT&CK technique | Mapping confidence |
 |---|---|---|---|---|
 | 1 | The contractor's corporate password was likely bought on the dark web after malware infected their personal device | Uber (primary) | T1589.001 | medium |
 | 2 | The attacker repeatedly tries to log in; the contractor receives MFA approval requests and eventually accepts one | Uber (primary) | T1621 | high |
 | 3 | The login succeeds with valid credentials | Uber (primary) | T1078 | high |
-| 4 | The attacker accesses other employee accounts and gains elevated permissions (including G-Suite and Slack); Uber does not specify the method | Uber (primary) | N/A | low |
+| 4 | The attacker accesses other employee accounts and gains elevated permissions (including G-Suite and Slack); Uber does not specify the method | Uber (primary) | N/A | — |
 | 5 | Message in a company-wide Slack channel and OpenDNS change to show an image on internal sites | Uber (primary) | T1491.001 | medium |
 
 ## Detection leads

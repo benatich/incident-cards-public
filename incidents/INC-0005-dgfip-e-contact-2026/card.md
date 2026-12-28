@@ -17,13 +17,13 @@ In June, a password reset failed to terminate an active session, and the transfe
 
 ## Attack steps
 
-> The ATT&CK codes show how this card classifies the actions described in the sources. “N/A” means no code was assigned to that step. The confidence column applies to the code assignment.
+> The ATT&CK codes show how this card classifies the actions described in the sources. “N/A” means no code was assigned to that step. Mapping confidence rates the match between the step and the code, not whether the fact is true. High: the documented action matches MITRE's description of the technique. Medium: it matches only in part, or the source leaves a detail open. A dash means there is no code to rate.
 
 | # | Documented step | Source | ATT&CK technique | Mapping confidence |
 |---|---|---|---|---|
 | 1 | The attacker signed in using compromised accounts. | [1, pp. 15–17] | T1078 | high |
 | 2 | The attacker used automated requests to collect E-Contact records. | [1, pp. 17–19] | T1119 | high |
-| 3 | Investigators confirmed outbound data transfers. Details of the extraction are redacted in the public report. | [1, pp. 17–19] | N/A | low |
+| 3 | Investigators confirmed outbound data transfers. Details of the extraction are redacted in the public report. | [1, pp. 17–19] | N/A | — |
 
 ## Detection leads
 

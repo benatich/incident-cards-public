@@ -17,11 +17,11 @@ External reports preceded their removal from the registry. [1]
 
 ## Attack steps
 
-> ATT&CK mapping proposed by the card author. “N/A” indicates that no technique is assigned to that step.
+> The ATT&CK codes show how this card classifies the actions described in the sources. “N/A” means no code was assigned to that step. Mapping confidence rates the match between the step and the code, not whether the fact is true. High: the documented action matches MITRE's description of the technique. Medium: it matches only in part, or the source leaves a detail open. A dash means there is no code to rate.
 
 | # | Documented step | Source | ATT&CK technique | Mapping confidence |
 |---|---|---|---|---|
-| 1 | The maintainer reports being targeted by a social engineering campaign before the releases. | [1] | N/A | low |
+| 1 | The maintainer reports being targeted by a social engineering campaign before the releases. | [1] | N/A | — |
 | 2 | The maintainer’s legitimate account is used to publish to npm. | [1] | T1078 | high |
 | 3 | A malicious dependency is added to two Axios releases published on npm. | [1][2] | T1195.001 | high |
 
@@ -48,7 +48,7 @@ Restrict publishing to approved workflows. [1] As a consumer, pin dependencies t
 ## Lessons learned
 
 1. Compare what the project approved with what actually appeared in the registry.
-2. If installation is confirmed, investigate the affected environments and restore them to a known-safe state. Revoke or rotate potentially exposed secrets. For a compromised ephemeral CI job, rotate every secret injected into that job. [2]
+2. If installation is confirmed, investigate the affected environments and restore them to a known-safe state. Revoke or rotate potentially exposed secrets. For a compromised ephemeral CI job, rotate every secret injected into that job. Keep searching for indicators of compromise until none remain: removing the package does not prove that the malware is gone. [2]
 
 ## Test yourself
 

@@ -17,16 +17,16 @@ This was a demonstration: Microsoft lists the flaw as not exploited, and the res
 
 ## Attack steps
 
-> The ATT&CK codes show how this card classifies the actions described in the sources. “N/A” means no code was assigned to that step.
+> The ATT&CK codes show how this card classifies the actions described in the sources. “N/A” means no code was assigned to that step. Mapping confidence rates the match between the step and the code, not whether the fact is true. High: the documented action matches MITRE's description of the technique. Medium: it matches only in part, or the source leaves a detail open. A dash means there is no code to rate.
 
 These steps describe the researchers' demonstration. No real attack is documented.
 
 | # | Demonstrated step | Source | ATT&CK technique | Mapping confidence |
 |---|---|---|---|---|
 | 1 | An outside email carries instructions written as if they were meant for its human recipient, so the injection filter does not flag it. | [1, Step 1] | T1698 | high |
-| 2 | The assistant retrieves the email while answering an ordinary question and places it next to internal data. | [1, Exploitation methods] | N/A | low |
+| 2 | The assistant retrieves the email while answering an ordinary question and places it next to internal data. | [1, Exploitation methods] | N/A | — |
 | 3 | Following the email, the assistant places sensitive data in the address of an image, which the browser loads by itself. | [1, Steps 2 and 3] | T1700 | high |
-| 4 | The request passes through a Microsoft service that the page was allowed to contact. | [1, CSP bypass using Microsoft Teams] | N/A | low |
+| 4 | The request passes through a Microsoft service that the page was allowed to contact. | [1, CSP bypass using Microsoft Teams] | N/A | — |
 
 ## Detection leads
 

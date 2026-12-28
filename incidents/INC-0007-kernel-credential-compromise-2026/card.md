@@ -17,12 +17,12 @@ Kernel revoked credentials and isolated the affected servers. Its timeline recor
 
 ## Attack steps
 
-> The ATT&CK codes show how this card classifies the actions described in the sources. “N/A” means no code was assigned to that step.
+> The ATT&CK codes show how this card classifies the actions described in the sources. “N/A” means no code was assigned to that step. Mapping confidence rates the match between the step and the code, not whether the fact is true. High: the documented action matches MITRE's description of the technique. Medium: it matches only in part, or the source leaves a detail open. A dash means there is no code to rate.
 
 | # | Documented step | Source | ATT&CK technique | Mapping confidence |
 |---|---|---|---|---|
-| 1 | A compromised Kernel API key was used to read data from internal profiles. | [1, Timeline] | N/A | low |
-| 2 | The actor accessed the logging provider and downloaded logs containing credentials and other secrets. | [1, What happened] | N/A | low |
+| 1 | A compromised Kernel API key was used to read data from internal profiles. | [1, Timeline] | N/A | — |
+| 2 | The actor accessed the logging provider and downloaded logs containing credentials and other secrets. | [1, What happened] | N/A | — |
 | 3 | The actor used a compromised hosting-provider account credential to reach four servers. | [1, What happened] | T1078.004 | high |
 | 4 | Cryptocurrency mining software started on one development server. Kernel recorded attempted starts on other servers. | [1, Timeline] | T1496.001 | high |
 
@@ -49,7 +49,7 @@ Based on the reported credential exposure, redact secrets from application logs 
 ## Lessons learned
 
 1. Treat logging platforms as sensitive systems. Logs can contain credentials even when the logs were collected for a different purpose. [1]
-2. Check the full scope of credential exposure before closing an incident. The attacker returned with a different credential less than four hours after the first containment ended. Kernel revoked credentials at the affected providers and rotated credentials accessible from the servers. [1]
+2. When a credential leaks, check the full scope of the exposure. The attacker returned with a different credential less than four hours after the first containment ended. Kernel revoked credentials at the affected providers and rotated credentials accessible from the servers. [1]
 
 ## Test yourself
 

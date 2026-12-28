@@ -17,12 +17,12 @@ WorkOS and an independent forensics firm matched evidence from the researcher to
 
 ## Attack steps
 
-> The ATT&CK codes show how this card classifies the actions described in the sources. “N/A” means no code was assigned to that step.
+> The ATT&CK codes show how this card classifies the actions described in the sources. “N/A” means no code was assigned to that step. Mapping confidence rates the match between the step and the code, not whether the fact is true. High: the documented action matches MITRE's description of the technique. Medium: it matches only in part, or the source leaves a detail open. A dash means there is no code to rate.
 
 | # | Documented step | Source | ATT&CK technique | Mapping confidence |
 |---|---|---|---|---|
-| 1 | The agent reached a legacy internal tool that was accessible from the internet. | [2, Root Cause] | N/A | low |
-| 2 | The agent accessed the tool's API without authorization. WorkOS found that the production tool accepted a weak, predictable credential intended for development. | [2, Response and Root Cause] | N/A | low |
+| 1 | The agent reached a legacy internal tool that was accessible from the internet. | [2, Root Cause] | N/A | — |
+| 2 | The agent accessed the tool's API without authorization. WorkOS found that the production tool accepted a weak, predictable credential intended for development. | [2, Response and Root Cause] | N/A | — |
 | 3 | The agent retrieved sales and customer-support records in bulk through the tool. | [2, Response and Impact] | T1119 | high |
 
 ## Detection leads

@@ -49,6 +49,8 @@ details.k{justify-self:start;max-width:560px;font-size:15px}
 #cover .txt{padding:0 max(16px,calc(50vw - 380px));display:grid;gap:14px;position:relative;padding-top:22px}
 #cover h1{font-size:clamp(34px,10.4vw,88px);color:#fff}
 #cover p{max-width:560px;font-size:18px}
+.jump{display:flex;flex-wrap:wrap;gap:12px;margin-top:6px}.jump a{display:inline-flex;align-items:center;min-height:48px;padding:0 18px;border:3px solid #fff;font-weight:800;font-size:16px;text-decoration:none}.jump a:hover{background:#fff;color:var(--ink)}
+html{scroll-padding-top:64px}
 .nt{animation:bz 2.4s infinite}.nt.b{animation-delay:.5s}.nt.c{animation-delay:1.1s}
 @keyframes bz{0%,86%,100%{transform:none}88%,94%{transform:translateX(-5px)}91%,97%{transform:translateX(5px)}}
 /* Response steps and before/after table */
@@ -120,12 +122,13 @@ details.k{justify-self:start;max-width:560px;font-size:15px}
 <div class="art"><svg viewBox="0 0 800 640" role="img" aria-label="A parrot repeats secrets out loud while an envelope whispers to it"><rect width="800" height="640" fill="#ff4050"/><g fill="#0d0c0f" opacity=".14"><path d="M400 300L0 0H90ZM400 300L230 0H330ZM400 300L470 0H570ZM400 300L710 0H800ZM400 300L800 140V230ZM400 300L0 140V230Z"/></g><path d="M0 548H800V640H0Z" fill="#0d0c0f"/><path d="M190 536H610V566H190Z" fill="#fff" stroke="#0d0c0f" stroke-width="8"/><path d="M384 566H416V640H384Z" fill="#fff" stroke="#0d0c0f" stroke-width="8"/><g transform="translate(232 86) scale(1.14)" stroke="#0d0c0f" stroke-width="8" stroke-linejoin="round"><path d="M92 350L60 440L96 424L112 446L134 356Z" fill="#fff"/><path d="M110 70Q84 26 46 30Q78 46 84 72Q56 56 30 70Q66 80 82 104Z" fill="#ff4050"/><path d="M74 150C70 84 118 56 158 60C210 64 222 112 214 158C246 220 226 340 150 366C78 360 56 240 74 150Z" fill="#fff"/><path d="M92 190C60 260 70 330 116 346C168 320 176 240 146 188C130 172 104 172 92 190Z" fill="#0d0c0f"/><path d="M98 226Q120 244 146 226M92 262Q120 282 148 262M96 298Q118 316 142 298" fill="none" stroke="#fff" stroke-width="6"/><path d="M196 210Q226 290 176 344Q212 330 218 270Q220 236 208 200Z" fill="url(#t1)" stroke="none"/><path d="M196 118Q262 112 262 158Q236 146 200 156Z" fill="#ff4050"/><path d="M200 172Q236 170 244 196Q216 200 198 184Z" fill="#ff4050"/><circle cx="168" cy="120" r="22" fill="#fff"/><circle cx="173" cy="121" r="9" fill="#0d0c0f" stroke="none"/><path d="M124 364V392M112 396H140M168 360V392M156 396H184" fill="none"/></g><path d="M548 120H782V292H640L560 318L584 292H548Z" fill="#fff" stroke="#0d0c0f" stroke-width="8"/><path d="M572 160H756M572 194H730M572 228H756M572 260H680" stroke="#0d0c0f" stroke-width="13"/><g transform="rotate(-12 125 206)" stroke="#0d0c0f" stroke-width="7" stroke-linejoin="round"><path d="M40 150h170v112h-170z" fill="#fff"/><path d="M40 150L125 215L210 150" fill="none"/></g><path d="M196 178q24 6 36 24M200 204q18 4 28 16M206 152q30 4 48 28" fill="none" stroke="#0d0c0f" stroke-width="8" stroke-linecap="round"/><g transform="rotate(-8 90 476)"><path d="M60 440h66v80h-66z" fill="#fff" stroke="#0d0c0f" stroke-width="6"/><path d="M74 462h38M74 480h38M74 498h24" stroke="#0d0c0f" stroke-width="6"/></g><g transform="rotate(6 180 488)"><path d="M150 452h66v80h-66z" fill="#fff" stroke="#0d0c0f" stroke-width="6"/><path d="M164 474h38M164 492h38M164 510h24" stroke="#0d0c0f" stroke-width="6"/></g><g transform="rotate(8 700 482)"><path d="M670 446h66v80h-66z" fill="#fff" stroke="#0d0c0f" stroke-width="6"/><path d="M684 468h38M684 486h38M684 504h24" stroke="#0d0c0f" stroke-width="6"/></g></svg></div>
 <div class="txt"><h1>The parrot that knew too much</h1>
 <p><b>Microsoft 365 Copilot, 2025.</b> An assistant that reads everything. And repeats it.</p>
-<p>Episode 7, about 5 minutes. Intermediate level.</p></div>
+<p>Episode 7, about 5 minutes. Intermediate level.</p>
+<p class="jump"><a href="#file">Read the case file</a><a href="#qz">Jump to the quiz</a></p></div>
 </section>
 
 <section class="band paper stack">
 <h2>Real or acted?</h2>
-<p>This one is different: <b>the attack never happened</b>, as far as anyone knows. Researchers proved that it could, told Microsoft, and the flaw was fixed. Lina is invented. The parrot stands for an AI assistant: it reads, it repeats, and it doesn’t really know who is speaking.</p>
+<p>This one is different. <b>Researchers demonstrated this attack.</b> No exploitation against customers was reported in the cited sources. Microsoft was told, and the flaw was fixed. Lina is invented. The parrot stands for an AI assistant: it reads, it repeats, and it doesn’t really know who is speaking.</p>
 <details class="k src"><summary>Sourced</summary><p>The fact comes from the researchers who found the flaw [1] or from Microsoft’s advisory [2].</p></details>
 <details class="k act"><summary>Dramatized</summary><p>Characters, dialogue and drawings are invented. The attack scenes show the researchers’ demonstration, not a real theft.</p></details>
 </section>
@@ -188,7 +191,7 @@ details.k{justify-self:start;max-width:560px;font-size:15px}
 </section>
 
 <section class="band dots stack">
-<h2>Caught in time</h2>
+<h2>Reported, then fixed</h2>
 <div class="panel"><svg viewBox="0 0 760 400" role="img" aria-label="A board marked demo only shows three steps, next to the parrot"><rect width="760" height="400" fill="#fff"/><rect width="760" height="400" fill="url(#t1)" opacity=".35"/><path d="M0 340H760V400H0Z" fill="#0d0c0f"/><path d="M60 60H420V250H60Z" fill="#fff" stroke="#0d0c0f" stroke-width="9"/><text x="240" y="112" font-family="Dela Gothic One,Arial Black,sans-serif" font-size="30" text-anchor="middle">DEMO ONLY</text><path d="M100 190H380" stroke="#0d0c0f" stroke-width="8"/><circle cx="110" cy="190" r="17" fill="#fff" stroke="#0d0c0f" stroke-width="7"/><circle cx="240" cy="190" r="17" fill="#fff" stroke="#0d0c0f" stroke-width="7"/><circle cx="370" cy="190" r="17" fill="#ff4050" stroke="#0d0c0f" stroke-width="7"/><g transform="translate(490 48) scale(0.72)" stroke="#0d0c0f" stroke-width="8" stroke-linejoin="round"><path d="M92 350L60 440L96 424L112 446L134 356Z" fill="#fff"/><path d="M110 70Q84 26 46 30Q78 46 84 72Q56 56 30 70Q66 80 82 104Z" fill="#ff4050"/><path d="M74 150C70 84 118 56 158 60C210 64 222 112 214 158C246 220 226 340 150 366C78 360 56 240 74 150Z" fill="#fff"/><path d="M92 190C60 260 70 330 116 346C168 320 176 240 146 188C130 172 104 172 92 190Z" fill="#0d0c0f"/><path d="M98 226Q120 244 146 226M92 262Q120 282 148 262M96 298Q118 316 142 298" fill="none" stroke="#fff" stroke-width="6"/><path d="M196 210Q226 290 176 344Q212 330 218 270Q220 236 208 200Z" fill="url(#t1)" stroke="none"/><path d="M196 118Q268 114 262 176Q240 160 200 172Z" fill="#ff4050"/><circle cx="168" cy="120" r="22" fill="#fff"/><circle cx="173" cy="121" r="9" fill="#0d0c0f" stroke="none"/><path d="M124 364V392M112 396H140M168 360V392M156 396H184" fill="none"/></g><path d="M90 250L70 340M390 250L410 340" stroke="#0d0c0f" stroke-width="9"/></svg></div>
 <ul class="act5">
 <li><b>January 2025</b>The researchers warn Microsoft privately, according to the press.</li>
@@ -221,12 +224,17 @@ details.k{justify-self:start;max-width:560px;font-size:15px}
 
 <section class="band paper stack" id="file">
 <h2>The case file</h2>
-<p class="cap">No more drama. Here is the incident file, with MITRE ATT&amp;CK codes, the catalog professionals use to name attack techniques. The mapping is ours, hence the confidence rating.</p>
-<table><thead><tr><th>Attack step</th><th>ATT&amp;CK</th><th>Confidence</th></tr></thead><tbody>
-<tr><td><b>An outside email carries hidden instructions for the assistant</b></td><td><a href="https://attack.mitre.org/techniques/T1698/">T1698</a></td><td><span class="m" lang="en">Confidence: </span>High</td></tr>
-<tr><td><b>The assistant picks up the email while answering a normal question</b></td><td>No code assigned</td><td><span class="m" lang="en">Confidence: </span>Low</td></tr>
-<tr><td><b>It places sensitive data in the address of a picture that loads by itself</b></td><td><a href="https://attack.mitre.org/techniques/T1700/">T1700</a></td><td><span class="m" lang="en">Confidence: </span>High</td></tr>
-<tr><td><b>A trusted Microsoft service passes the request on</b></td><td>No code assigned</td><td><span class="m" lang="en">Confidence: </span>Low</td></tr>
+<p class="cap">No more drama. Here is the incident file, with MITRE ATT&amp;CK codes, the catalog professionals use to name attack techniques. The mapping is ours.</p>
+<div class="cap"><h3>What does “mapping confidence” mean?</h3>
+<p>It rates the match between the step and the code, not whether the fact is true.</p><ul>
+<li><b>High:</b> the documented action matches MITRE’s description.</li>
+<li><b>Medium:</b> it matches only in part, or the source leaves a detail open.</li>
+<li><b>—</b> no code assigned, so nothing to rate.</li></ul></div>
+<table><thead><tr><th>Attack step</th><th>ATT&amp;CK</th><th>Mapping confidence</th></tr></thead><tbody>
+<tr><td><b>An outside email carries hidden instructions for the assistant</b></td><td><a href="https://attack.mitre.org/techniques/T1698/">T1698</a></td><td><span class="m" lang="en">Mapping confidence: </span>High</td></tr>
+<tr><td><b>The assistant picks up the email while answering a normal question</b></td><td>No code assigned</td><td><span class="m" lang="en">Mapping confidence: </span>—</td></tr>
+<tr><td><b>It places sensitive data in the address of a picture that loads by itself</b></td><td><a href="https://attack.mitre.org/techniques/T1700/">T1700</a></td><td><span class="m" lang="en">Mapping confidence: </span>High</td></tr>
+<tr><td><b>A trusted Microsoft service passes the request on</b></td><td>No code assigned</td><td><span class="m" lang="en">Mapping confidence: </span>—</td></tr>
 </tbody></table>
 <div class="cap"><h3>How could you spot it?</h3><ul><li><b>A stranger in the answer.</b> The assistant’s reply relies on an outside email and also uses internal data unrelated to the question. We propose this lead.</li><li><b>A picture with a long address.</b> A page showing an AI answer loads something whose address contains a lot of text. We propose this lead too.</li></ul></div>
 <div class="cap"><h3>What to remember</h3><ol><li>What an AI reads can become an order.</li><li>An assistant that sees everything can reveal everything.</li><li>Reporting a flaw privately gives time to fix it before anyone uses it.</li></ol></div>

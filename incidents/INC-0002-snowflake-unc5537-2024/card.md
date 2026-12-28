@@ -17,15 +17,16 @@ Mandiant and Snowflake notified about 165 potentially exposed organizations.
 - In several of its investigations, Mandiant found that the initial infostealer infection occurred on contractor computers that were also used for personal activities.
 
 ## Attack steps
-> The ATT&CK codes show how this card classifies the actions described in the sources. “N/A” means no code was assigned to that step.
+> The ATT&CK codes show how this card classifies the actions described in the sources. “N/A” means no code was assigned to that step. Mapping confidence rates the match between the step and the code, not whether the fact is true. High: the documented action matches MITRE's description of the technique. Medium: it matches only in part, or the source leaves a detail open. A dash means there is no code to rate.
 
 | # | Observed step | Source | ATT&CK technique | Mapping confidence |
 |---|---|---|---|---|
 | 1 | Snowflake credentials exposed by infostealers (some since 2020) are gathered by the attacker | Mandiant (primary) | T1589.001 | medium |
 | 2 | Login with valid credentials on accounts without MFA, rotation or network allow lists | Mandiant (primary) | T1078.004 | high |
 | 3 | The actor enumerated users in affected Snowflake instances. Mandiant also observed queries about roles and other session details. | Mandiant (primary) | T1087.004 | high |
-| 4 | The actor prepared and compressed exported data in temporary Snowflake storage. | Mandiant (primary) | T1074.002 | medium |
-| 5 | The actor downloaded the prepared files to local directories. Mandiant also describes sales and extortion attempts. | Mandiant (primary) | N/A | low |
+| 4 | The actor listed the databases and tables present in the affected environments. | Mandiant (primary) | N/A | — |
+| 5 | The actor prepared and compressed exported data in temporary Snowflake storage. | Mandiant (primary) | T1074.002 | medium |
+| 6 | The actor downloaded the prepared files to local directories. Mandiant also describes sales and extortion attempts. | Mandiant (primary) | N/A | — |
 
 ## Detection leads
 ### Lead 1: unusual client applications in sessions
