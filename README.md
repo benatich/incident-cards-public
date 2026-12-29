@@ -32,7 +32,7 @@ Start with any card below. Each case covers what happened, the techniques that f
 
 ## Found an error?
 
-Open an issue with the card's ID and a source. The facts in each case file were checked against their sources, and each card gives the date. All content is still under review.
+Open an issue with the card's ID and a source. The facts in each case file were checked against their sources, and each card gives the date.
 
 ## License
 

@@ -53,6 +53,4 @@ Note: Dark Reading, a secondary source, also reports that the attacker contacted
 
 ## Card quality
 
-**Case file status.** Facts checked against the sources on December 28, 2026. Still under review.
-
 Uber's September 19 update reflects an investigation that was still underway. It describes the account compromise and the response without identifying the monitoring signal.

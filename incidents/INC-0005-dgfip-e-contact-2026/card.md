@@ -72,6 +72,4 @@ Require strong multifactor authentication and managed devices for internal acces
 
 ## Card quality
 
-**Case file status.** Facts checked against the sources on December 28, 2026. Still under review.
-
 Checked against the ANSSI report on December 28, 2026. The attacker claimed a higher total of 678,437 records, and the report does not explain the difference. [1, pp. 4, 19] This card covers E-Contact. The ANSSI report describes the land registry incident separately. Redactions in the public report limit how precisely the outbound transfer can be mapped to ATT&CK. [1, pp. 17–20]
